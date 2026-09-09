@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us | Motora Service &amp; Diagnostic Engineering</title>
+  <meta name="description" content="Learn about Motora's workshop heritage, certified master mechanics, state-of-the-art diagnostic facilities, and honest customer-first service principles.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  
+  <!-- CSS Stylesheets -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+
+
+  <!-- Navigation Header -->
+  <header class="main-header">
+    <div class="container">
+      <div class="header-inner">
+        <a href="index.html" class="brand-logo">
+          <div class="logo-icon-box">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M3 13L4.5 9.5L7.5 8H16.5L19.5 9.5L21 13H3Z" fill="rgba(255,255,255,0.07)" stroke="rgba(255,255,255,0.78)" stroke-width=".95" stroke-linejoin="round"/><path d="M8.5 8L10 10.5H14L15.5 8" stroke="rgba(255,255,255,0.3)" stroke-width=".65"/><circle cx="7" cy="13" r="1.65" fill="#0a0d0b" stroke="rgba(255,255,255,0.6)" stroke-width=".75"/><circle cx="17" cy="13" r="1.65" fill="#0a0d0b" stroke="rgba(255,255,255,0.6)" stroke-width=".75"/><path d="M1 11C5.5 4 15 3 22 8" stroke="#5DC44A" stroke-width="1.6" stroke-linecap="round"/><line x1="7" y1="22" x2="14" y2="15" stroke="#5DC44A" stroke-width="2.2" stroke-linecap="round"/><path d="M13 13C11.5 10.5 13 7.5 16 7.5C18.5 7.5 19.5 10 18 12L16.5 10.5L15 12L16.5 13.5C14 14.5 13 14.5 13 13Z" fill="#5DC44A"/></svg>
+          </div>
+          <div class="brand-text">
+            <div class="brand-title">MOTO<span>RA</span></div>
+            <div class="brand-subtitle brand-tagline">DRIVE <span class="tagline-dot">&#8226;</span> MAINTAIN <span class="tagline-dot">&#8226;</span> STAY AHEAD</div>
+          </div>
+        </a>
+
+        <nav class="nav-menu" aria-label="Main Navigation">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="home-2.html" class="nav-link">Home 2</a>
+          <a href="about.html" class="nav-link active">About</a>
+          <a href="services.html" class="nav-link">Services</a>
+          <a href="blog.html" class="nav-link">Blog</a>
+          <a href="contact.html" class="nav-link">Contact</a>
+        </nav>
+
+        <div class="header-actions">
+          <button class="nav-util-btn rtl-toggle-btn" aria-label="Toggle Text Direction" title="Switch to Right-to-Left layout">RTL</button>
+          <button class="nav-util-btn theme-toggle-btn" aria-label="Toggle Theme" title="Toggle Dark/Light Theme">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </button>
+
+          <!-- Account Dropdown -->
+          <div class="account-dropdown-wrap">
+            <button class="nav-util-btn account-toggle-btn" id="accountDropdownBtn" aria-label="User Account Menu" aria-haspopup="true" aria-expanded="false" title="Account Menu">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                <circle cx="12" cy="7" r="4" />
+              </svg>
+            </button>
+            <div class="account-dropdown-menu" id="accountDropdownMenu" role="menu">
+              <div class="account-dropdown-header">
+                <div class="account-user-name">Guest User</div>
+                <div class="account-user-role">Sign in to access your portal</div>
+              </div>
+              <div class="account-dropdown-divider"></div>
+              <a href="login.html" class="account-dropdown-item" role="menuitem">
+                <div class="account-item-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
+                </div>
+                <div>
+                  <div class="account-item-title">Login / Sign Up</div>
+                  <div class="account-item-desc">Access or create account</div>
+                </div>
+              </a>
+              <a href="dashboard.html" class="account-dropdown-item" role="menuitem">
+                <div class="account-item-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
+                </div>
+                <div>
+                  <div class="account-item-title">User Dashboard</div>
+                  <div class="account-item-desc">Vehicle specs, health &amp; bookings</div>
+                </div>
+              </a>
+              <a href="admin-dashboard.html" class="account-dropdown-item" role="menuitem">
+                <div class="account-item-icon admin-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                </div>
+                <div>
+                  <div class="account-item-title">Admin Dashboard</div>
+                  <div class="account-item-desc">Shop overview, bays &amp; tech logs</div>
+                </div>
+              </a>
+            </div>
+          </div>
+
+          <button class="btn btn-primary btn-sm" data-open-modal="appointmentModal">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            Book Appointment
+          </button>
+          <button class="mobile-toggle" aria-label="Toggle Mobile Menu">
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <div class="mobile-nav-overlay"></div>
+  <div class="mobile-drawer">
+    <div class="mobile-drawer-header">
+      <a href="index.html" class="brand-logo">
+        <div class="logo-icon-box">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M3 13L4.5 9.5L7.5 8H16.5L19.5 9.5L21 13H3Z" fill="rgba(255,255,255,0.07)" stroke="rgba(255,255,255,0.78)" stroke-width=".95" stroke-linejoin="round"/><path d="M8.5 8L10 10.5H14L15.5 8" stroke="rgba(255,255,255,0.3)" stroke-width=".65"/><circle cx="7" cy="13" r="1.65" fill="#0a0d0b" stroke="rgba(255,255,255,0.6)" stroke-width=".75"/><circle cx="17" cy="13" r="1.65" fill="#0a0d0b" stroke="rgba(255,255,255,0.6)" stroke-width=".75"/><path d="M1 11C5.5 4 15 3 22 8" stroke="#5DC44A" stroke-width="1.6" stroke-linecap="round"/><line x1="7" y1="22" x2="14" y2="15" stroke="#5DC44A" stroke-width="2.2" stroke-linecap="round"/><path d="M13 13C11.5 10.5 13 7.5 16 7.5C18.5 7.5 19.5 10 18 12L16.5 10.5L15 12L16.5 13.5C14 14.5 13 14.5 13 13Z" fill="#5DC44A"/></svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-title">MOTO<span>RA</span></div>
+          <div class="brand-subtitle brand-tagline">DRIVE <span class="tagline-dot">&#8226;</span> MAINTAIN <span class="tagline-dot">&#8226;</span> STAY AHEAD</div>
+        </div>
+      </a>
+      <button class="mobile-close-btn" aria-label="Close menu">&times;</button>
+    </div>
+    <div class="mobile-nav-links">
+      <a href="index.html" class="mobile-nav-link">Home <span>&rarr;</span></a>
+      <a href="home-2.html" class="mobile-nav-link">Home 2 <span>&rarr;</span></a>
+      <a href="about.html" class="mobile-nav-link active">About Us <span>&rarr;</span></a>
+      <a href="services.html" class="mobile-nav-link">Services <span>&rarr;</span></a>
+      <a href="blog.html" class="mobile-nav-link">Blog & Tips <span>&rarr;</span></a>
+      <a href="contact.html" class="mobile-nav-link">Contact & Location <span>&rarr;</span></a>
+      <a href="login.html" class="mobile-nav-link">Login / Sign Up <span>&rarr;</span></a>
+      <a href="dashboard.html" class="mobile-nav-link">Customer Dashboard <span>&rarr;</span></a>
+      <a href="admin-dashboard.html" class="mobile-nav-link">Admin Dashboard <span>&rarr;</span></a>
+    </div>
+    <div class="mobile-drawer-footer">
+      <div style="display:flex; gap:0.5rem; margin-bottom:0.75rem;">
+        <button class="nav-util-btn rtl-toggle-btn" style="flex:1;" aria-label="Toggle Text Direction">RTL</button>
+        <button class="nav-util-btn theme-toggle-btn" style="flex:1;" aria-label="Toggle Theme">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+      </div>
+      <button class="btn btn-primary btn-block" data-open-modal="appointmentModal">Book Service Now</button>
+    </div>
+  </div>
+
+  <main>
+    <!-- =========================================================================
+         SECTION 1 (ABOUT): BRAND INTRODUCTION HERO
+         ========================================================================= -->
+    <section class="page-hero" id="aboutHero">
+      <div class="container">
+        <div class="breadcrumbs">
+          <a href="index.html">Home</a> &gt; <span class="current">About Our Workshop</span>
+        </div>
+        <h1 class="page-hero-title">Dedicated To Automotive Perfection</h1>
+        <p class="page-hero-desc">
+          Founded on principles of engineering accuracy, radical pricing transparency, and uncompromising craftsmanship for every vehicle we touch.
+        </p>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         SECTION 2 (ABOUT): COMPANY STORY & MISSION
+         ========================================================================= -->
+    <section class="section-py-lg" id="companyStory">
+      <div class="container">
+        <div class="content-split-grid">
+          <div>
+            <div class="section-tag">Our Heritage &amp; Mission</div>
+            <h2 class="section-title">Built By Drivers, Engineered For Reliability</h2>
+            <p class="section-desc">
+              Motora was established in 2012 by master technician Marcus Vance. Frustrated by franchise dealership markups, vague diagnostic fees, and careless assembly lines, he built an independent garage grounded in dealership-level precision with neighborhood integrity.
+            </p>
+            <p style="color:var(--text-secondary); margin-bottom:1.5rem;">
+              Over the last 14 years, our workshop has expanded from a modest 2-bay garage into an 8-bay modern technical center equipped with OEM computerized diagnostic suites, computerized wheel alignment systems, and certified technicians.
+            </p>
+
+            <div class="milestones-2col-grid">
+              <div style="border-left:3px solid var(--primary-olive); padding-left:1rem;">
+                <div style="font-family:'Outfit',sans-serif; font-size:1.75rem; font-weight:800; color:var(--primary-olive);">2012</div>
+                <div style="font-size:0.875rem; color:var(--text-muted);">Founded with a single lift and high standard</div>
+              </div>
+              <div style="border-left:3px solid var(--primary-olive); padding-left:1rem;">
+                <div style="font-family:'Outfit',sans-serif; font-size:1.75rem; font-weight:800; color:var(--primary-olive);">25,000+</div>
+                <div style="font-size:0.875rem; color:var(--text-muted);">Vehicles safely maintained &amp; repaired</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="content-split-media">
+            <img src="https://images.unsplash.com/photo-1517524008697-84bbe3c3fd98?auto=format&fit=crop&w=800&q=80" alt="Motora workshop bay and technician team">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         SECTION 3 (ABOUT): FACILITIES & DIAGNOSTIC EQUIPMENT
+         ========================================================================= -->
+    <section class="section-py bg-light" style="background-color: var(--bg-light);" id="facilities">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-tag">State-of-the-Art Workshop</div>
+          <h2 class="section-title">World-Class Diagnostic &amp; Repair Facilities</h2>
+          <p class="section-desc">Our facility is outfitted with original manufacturer diagnostic terminals and heavy-duty service rigs.</p>
+        </div>
+
+        <div class="responsive-grid-3">
+          
+          <div class="card" style="padding:1.75rem;">
+            <img src="https://images.unsplash.com/photo-1613214149922-f1809c99b414?auto=format&fit=crop&w=600&q=80" alt="8 Hydraulic Heavy-Duty Service Lifts" style="border-radius:var(--radius-md); height:190px; width:100%; object-fit:cover; margin-bottom:1.25rem;">
+            <h3 style="font-size:1.2rem; font-weight:700; margin-bottom:0.5rem;">8 Dedicated Hydraulic Lifts</h3>
+            <p style="font-size:0.875rem; color:var(--text-secondary);">4-ton Rotary and BendPak asymmetric vehicle lifts engineered for precise chassis inspection and safe vehicle handling.</p>
+          </div>
+
+          <div class="card" style="padding:1.75rem;">
+            <img src="https://images.unsplash.com/photo-1578844251758-2f71da64c96f?auto=format&fit=crop&w=600&q=80" alt="Hunter Hawkeye Elite 3D Laser Alignment" style="border-radius:var(--radius-md); height:190px; width:100%; object-fit:cover; margin-bottom:1.25rem;">
+            <h3 style="font-size:1.2rem; font-weight:700; margin-bottom:0.5rem;">Hunter 3D Laser Alignment</h3>
+            <p style="font-size:0.875rem; color:var(--text-secondary);">HawkEye Elite high-definition optical target camera system measuring wheel camber, caster, and thrust angle within 0.01 degrees.</p>
+          </div>
+
+          <div class="card" style="padding:1.75rem;">
+            <img src="https://images.unsplash.com/photo-1486006920555-c77dce18193b?auto=format&fit=crop&w=600&q=80" alt="OEM Computer Diagnostic Stations" style="border-radius:var(--radius-md); height:190px; width:100%; object-fit:cover; margin-bottom:1.25rem;">
+            <h3 style="font-size:1.2rem; font-weight:700; margin-bottom:0.5rem;">Autel &amp; Bosch OEM Scanners</h3>
+            <p style="font-size:0.875rem; color:var(--text-secondary);">Proprietary bi-directional scanners capable of live sensor logging, module coding, injector adaptation, and factory ECU flashing.</p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         SECTION 4 (ABOUT): VALUES & CUSTOMER-CARE PRINCIPLES
+         ========================================================================= -->
+    <section class="section-py" id="coreValues">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-tag">Ethical Automotive Care</div>
+          <h2 class="section-title">Our 4 Core Customer Commitments</h2>
+          <p class="section-desc">We hold our service center to rigorous moral and mechanical standards with verified customer transparency.</p>
+        </div>
+
+        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap:1.5rem; align-items:stretch;">
+          
+          <!-- Card 1 -->
+          <div class="pillar-card">
+            <div class="pillar-top-row">
+              <div class="pillar-icon-box">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+              </div>
+              <span class="pillar-number">01</span>
+            </div>
+            <h3 class="pillar-title">No Hidden Surcharges</h3>
+            <p class="pillar-desc">Every part, fluid, and labor hour is explicitly itemized in advance. No surprise invoices or unapproved additions at collection.</p>
+            <div class="pillar-meta-badge">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="width:12px;height:12px;"><polyline points="20 6 9 17 4 12"/></svg>
+              Written Quote Guarantee
+            </div>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="pillar-card">
+            <div class="pillar-top-row">
+              <div class="pillar-icon-box">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
+              </div>
+              <span class="pillar-number">02</span>
+            </div>
+            <h3 class="pillar-title">Digital Video Approvals</h3>
+            <p class="pillar-desc">If our inspection finds worn components, your technician films a quick high-res video explaining the wear before asking for approval.</p>
+            <div class="pillar-meta-badge">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="width:12px;height:12px;"><polyline points="20 6 9 17 4 12"/></svg>
+              WhatsApp Video Audit
+            </div>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="pillar-card">
+            <div class="pillar-top-row">
+              <div class="pillar-icon-box">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              </div>
+              <span class="pillar-number">03</span>
+            </div>
+            <h3 class="pillar-title">100% OEM Genuine Parts</h3>
+            <p class="pillar-desc">We never compromise safety with substandard replicas. Only genuine parts backed by 12-month manufacturer warranties.</p>
+            <div class="pillar-meta-badge">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="width:12px;height:12px;"><polyline points="20 6 9 17 4 12"/></svg>
+              12-Month OEM Warranty
+            </div>
+          </div>
+
+          <!-- Card 4 -->
+          <div class="pillar-card">
+            <div class="pillar-top-row">
+              <div class="pillar-icon-box">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              </div>
+              <span class="pillar-number">04</span>
+            </div>
+            <h3 class="pillar-title">Contactless Key Drop</h3>
+            <p class="pillar-desc">24/7 secure early-bird and night-owl key drop boxes with electronic lock verification for total scheduling flexibility.</p>
+            <div class="pillar-meta-badge">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="width:12px;height:12px;"><polyline points="20 6 9 17 4 12"/></svg>
+              24/7 Electronic Locker
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         SECTION 5 (ABOUT): TECHNICIAN & TEAM PROFILES
+         ========================================================================= -->
+    <section class="section-py bg-light" style="background-color: var(--bg-light);" id="team">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-tag">Certified Experts</div>
+          <h2 class="section-title">Meet Our Master Technicians</h2>
+          <p class="section-desc">Each technician holds certified master credentials, rigorous background verification, and a true passion for automotive precision.</p>
+        </div>
+
+        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap:2rem;">
+          
+          <!-- Tech 1 -->
+          <div class="tech-card">
+            <div class="tech-photo-wrap">
+              <img src="https://images.unsplash.com/photo-1501196354995-cbb51c65aaea?auto=format&fit=crop&w=600&q=80" alt="Marcus Vance - Founder & Master Diagnostic Tech" class="tech-photo" loading="lazy">
+              <div class="tech-exp-badge">14+ Years Experience</div>
+            </div>
+            <div class="tech-body">
+              <h3 class="tech-name">Marcus Vance</h3>
+              <div class="tech-role">Founder &amp; Master Diagnostic Tech</div>
+              <p class="tech-bio">ASE Master certified with factory training at BMW Munich. Specializes in advanced OBD-II oscilloscope diagnostics, turbo systems, and engine rebuilds.</p>
+              <div class="tech-specialties">
+                <span class="tech-tag">ASE Master Certified</span>
+                <span class="tech-tag">BMW ISTA+</span>
+                <span class="tech-tag">Engine Overhauls</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tech 2 -->
+          <div class="tech-card">
+            <div class="tech-photo-wrap">
+              <img src="https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?auto=format&fit=crop&w=600&q=80" alt="Darius Thorne - Senior Chassis & Brake Engineer" class="tech-photo" loading="lazy">
+              <div class="tech-exp-badge">11+ Years Experience</div>
+            </div>
+            <div class="tech-body">
+              <h3 class="tech-name">Darius Thorne</h3>
+              <div class="tech-role">Senior Chassis &amp; Brake Engineer</div>
+              <p class="tech-bio">Former motorsport chassis mechanic with 11 years specializing in high-performance braking systems, suspension geometry, and laser alignment.</p>
+              <div class="tech-specialties">
+                <span class="tech-tag">Hunter 3D Alignment</span>
+                <span class="tech-tag">Brembo Brake Systems</span>
+                <span class="tech-tag">Air Suspension</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tech 3 -->
+          <div class="tech-card">
+            <div class="tech-photo-wrap">
+              <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80"
+                alt="Elena Rostova - Hybrid & High-Voltage Specialist" class="tech-photo" loading="lazy">
+              <div class="tech-exp-badge">9+ Years Experience</div>
+            </div>
+            <div class="tech-body">
+              <h3 class="tech-name">Elena Rostova</h3>
+              <div class="tech-role">Hybrid &amp; High-Voltage Specialist</div>
+              <p class="tech-bio">Bosch certified electrical engineer handling high-voltage battery modules, CAN-bus troubleshooting, electronic sensors, and climate control HVAC.</p>
+              <div class="tech-specialties">
+                <span class="tech-tag">High Voltage EV Certified</span>
+                <span class="tech-tag">Bosch Diagnostics</span>
+                <span class="tech-tag">Climate HVAC</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tech 4 -->
+          <div class="tech-card">
+            <div class="tech-photo-wrap">
+              <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=600&q=80" alt="Carlos Mendez - Driveline & Transmission Master" class="tech-photo" loading="lazy">
+              <div class="tech-exp-badge">12+ Years Experience</div>
+            </div>
+            <div class="tech-body">
+              <h3 class="tech-name">Carlos Mendez</h3>
+              <div class="tech-role">Driveline &amp; Transmission Master</div>
+              <p class="tech-bio">Specialist in automatic, DSG dual-clutch, and manual transmissions, mechatronic unit rebuilding, and electronic differential servicing.</p>
+              <div class="tech-specialties">
+                <span class="tech-tag">ZF Transmission Specialist</span>
+                <span class="tech-tag">DSG Clutch Pack Rebuilds</span>
+                <span class="tech-tag">Differential Servicing</span>
+              </div>
+            </div>
+          </div>
+
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         SECTION 6 (ABOUT): FINAL TRUST & APPOINTMENT CTA
+         ========================================================================= -->
+    <section class="section-py" style="padding-bottom:0;" id="aboutFinalCta">
+      <div class="container">
+        <div class="cta-banner">
+          <h2 class="cta-banner-title">Experience Transparent Automotive Care</h2>
+          <p class="cta-banner-desc">Book your appointment with our certified mechanics today. Enjoy complimentary coffee, super-fast WiFi in our lounge, or rapid express turnaround.</p>
+          <div class="cta-banner-actions">
+            <button class="btn btn-secondary btn-lg" data-open-modal="appointmentModal">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              Schedule Service Online
+            </button>
+            <a href="contact.html" class="btn btn-outline-white btn-lg">Visit Our Location &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Global Footer -->
+  <footer class="site-footer" style="margin-top: 5rem;">
+    <div class="container">
+      <div class="footer-grid">
+
+        <!-- Col 1: Brand -->
+        <div>
+          <a href="index.html" class="brand-logo" style="margin-bottom: 1rem;">
+            <div class="logo-icon-box">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M3 13L4.5 9.5L7.5 8H16.5L19.5 9.5L21 13H3Z" fill="rgba(255,255,255,0.07)" stroke="rgba(255,255,255,0.78)" stroke-width=".95" stroke-linejoin="round"/><path d="M8.5 8L10 10.5H14L15.5 8" stroke="rgba(255,255,255,0.3)" stroke-width=".65"/><circle cx="7" cy="13" r="1.65" fill="#0a0d0b" stroke="rgba(255,255,255,0.6)" stroke-width=".75"/><circle cx="17" cy="13" r="1.65" fill="#0a0d0b" stroke="rgba(255,255,255,0.6)" stroke-width=".75"/><path d="M1 11C5.5 4 15 3 22 8" stroke="#5DC44A" stroke-width="1.6" stroke-linecap="round"/><line x1="7" y1="22" x2="14" y2="15" stroke="#5DC44A" stroke-width="2.2" stroke-linecap="round"/><path d="M13 13C11.5 10.5 13 7.5 16 7.5C18.5 7.5 19.5 10 18 12L16.5 10.5L15 12L16.5 13.5C14 14.5 13 14.5 13 13Z" fill="#5DC44A"/></svg>
+            </div>
+            <div class="brand-text">
+              <div class="brand-title" style="color:var(--text-inverse);">MOTO<span>RA</span></div>
+              <div class="brand-subtitle brand-tagline">DRIVE <span class="tagline-dot">&#8226;</span> MAINTAIN <span class="tagline-dot">&#8226;</span> STAY AHEAD</div>
+            </div>
+          </a>
+          <p class="footer-brand-desc">
+            Independent automotive service &amp; precision diagnostics center. Providing transparent mechanical care,
+            OEM parts, and digital vehicle health monitoring.
+          </p>
+          <div class="footer-badges">
+            <span class="footer-badge-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              </svg>
+              ASE Master
+            </span>
+            <span class="footer-badge-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10" />
+                <path d="M12 6v6l4 2" />
+              </svg>
+              Bosch Certified
+            </span>
+          </div>
+        </div>
+
+        <!-- Col 2: Navigation -->
+        <div>
+          <h4 class="footer-col-title">Quick Links</h4>
+          <div class="footer-links">
+            <a href="index.html" class="footer-link">Home</a>
+            <a href="home-2.html" class="footer-link">Home 2 (Alternate)</a>
+            <a href="about.html" class="footer-link">About Workshop</a>
+            <a href="services.html" class="footer-link">All Services</a>
+            <a href="blog.html" class="footer-link">Car Care Blog</a>
+            <a href="contact.html" class="footer-link">Contact &amp; Hours</a>
+            <a href="dashboard.html" class="footer-link">Customer Dashboard</a>
+          </div>
+        </div>
+
+        <!-- Col 3: Services -->
+        <div>
+          <h4 class="footer-col-title">Core Services</h4>
+          <div class="footer-links">
+            <a href="services.html" class="footer-link">Synthetic Oil Change</a>
+            <a href="services.html" class="footer-link">Brake Pad &amp; Rotors</a>
+            <a href="services.html" class="footer-link">AC Recharge &amp; Sanitize</a>
+            <a href="services.html" class="footer-link">Computer Diagnostics</a>
+            <a href="services.html" class="footer-link">Wheel Alignment</a>
+            <a href="services.html" class="footer-link">50-Point Inspection</a>
+          </div>
+        </div>
+
+        <!-- Col 4: Contact -->
+        <div>
+          <h4 class="footer-col-title">Workshop Info</h4>
+          <div class="footer-contact-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+              <circle cx="12" cy="10" r="3" />
+            </svg>
+            <div>742 Motorway Way<br>Auto District, CA 90210</div>
+          </div>
+          <div class="footer-contact-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path
+                d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+            </svg>
+            <div>(800) 555-MOTORA<br>help@motoracare.com</div>
+          </div>
+        </div>
+
+        <!-- Col 5: Newsletter -->
+        <div>
+          <h4 class="footer-col-title">Service Reminders</h4>
+          <p class="footer-newsletter-text">Subscribe for seasonal vehicle maintenance reminders, tyre care guides, and
+            exclusive service specials.</p>
+          <form class="footer-form">
+            <input type="email" class="footer-input" placeholder="Your email address" required>
+            <button type="submit" class="btn btn-primary btn-sm">Join</button>
+          </form>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <div>&copy; 2026 Motora Precision Automotive Service. All rights reserved.</div>
+        <div class="footer-bottom-links">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+          <a href="#">Warranty Terms</a>
+          <a href="dashboard.html">Client Portal</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal -->
+  <div class="modal-overlay" id="appointmentModal">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 class="modal-title">Book Service Appointment</h3>
+        <button class="modal-close-btn" data-close-modal>&times;</button>
+      </div>
+      <form id="globalAppointmentForm">
+        <div class="modal-body">
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="modalName">Full Name <span class="req">*</span></label>
+              <input type="text" id="modalName" class="form-control" placeholder="e.g. David Miller" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="modalPhone">Phone Number <span class="req">*</span></label>
+              <input type="tel" id="modalPhone" class="form-control" placeholder="e.g. (555) 234-5678" required>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="modalCar">Vehicle Make & Year <span class="req">*</span></label>
+              <input type="text" id="modalCar" class="form-control" placeholder="e.g. 2022 BMW 330i" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="modalServiceSelect">Service Required <span class="req">*</span></label>
+              <select id="modalServiceSelect" class="form-control">
+                <option value="General Mechanical Inspection">General Mechanical Inspection ($69+)</option>
+                <option value="Full Synthetic Oil Change">Full Synthetic Oil Change ($89+)</option>
+                <option value="Brake Pad & Rotor Service">Brake Pad & Rotor Service ($149+)</option>
+                <option value="Computer Diagnostics">Computer Diagnostics ($95+)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="modalDate">Preferred Date <span class="req">*</span></label>
+              <input type="date" id="modalDate" class="form-control" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="modalTime">Preferred Time Slot</label>
+              <select id="modalTime" class="form-control">
+                <option value="08:30 AM">08:30 AM (Early Drop-off)</option>
+                <option value="10:00 AM">10:00 AM (Morning Bay)</option>
+                <option value="01:30 PM">01:30 PM (Afternoon Express)</option>
+                <option value="04:00 PM">04:00 PM (Late Slot)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" data-close-modal>Cancel</button>
+          <button type="submit" class="btn btn-primary">Confirm Booking</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Dark rounded background -->
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="#111512"/>
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="none" stroke="#2A3A2C" stroke-width="1.5"/>
+  <!-- Car silhouette (upper 60%) -->
+  <path d="M8 38L14 24L21 18H43L50 24L56 38H8Z"
+        fill="rgba(255,255,255,0.07)" stroke="rgba(255,255,255,0.72)" stroke-width="2.2" stroke-linejoin="round"/>
+  <!-- Windshield -->
+  <path d="M22 18L27 28H37L42 18" stroke="rgba(255,255,255,0.28)" stroke-width="1.6" fill="rgba(255,255,255,0.04)"/>
+  <!-- Wheels -->
+  <circle cx="19" cy="38" r="7" fill="#0a0d0b" stroke="rgba(255,255,255,0.62)" stroke-width="2"/>
+  <circle cx="45" cy="38" r="7" fill="#0a0d0b" stroke="rgba(255,255,255,0.62)" stroke-width="2"/>
+  <!-- Green headlight glow -->
+  <ellipse cx="55" cy="33" rx="3.5" ry="2.2" fill="#5DC44A" opacity="0.75"/>
+  <!-- Green speed arc -->
+  <path d="M4 30C14 8 38 6 58 18" stroke="#5DC44A" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+  <!-- Wrench handle (green) -->
+  <line x1="17" y1="58" x2="36" y2="39" stroke="#5DC44A" stroke-width="6" stroke-linecap="round"/>
+  <!-- Wrench head -->
+  <path d="M33 36C28 28 33 18 41 19C48 20 50 28 46 33L42 29L38 33L42 37C38 40 33 40 33 36Z"
+        fill="#5DC44A"/>
+</svg>

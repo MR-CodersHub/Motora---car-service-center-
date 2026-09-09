@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customer Vehicle Service Dashboard | Motora</title>
+  <meta name="description" content="Manage your vehicle service records, upcoming appointments, maintenance health alerts, and service invoices online with the Motora customer portal.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  
+  <!-- CSS Stylesheets -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+
+  <!-- Full App Shell Layout with Sidebar -->
+  <div class="dash-app-layout">
+    
+    <!-- Mobile Offcanvas Backdrop Overlay -->
+    <div class="dash-sidebar-overlay" id="dashSidebarOverlay" aria-label="Close navigation sidebar"></div>
+
+    <!-- =========================================================================
+         FIXED PROFESSIONAL SIDEBAR NAVIGATION
+         ========================================================================= -->
+    <aside class="dash-sidebar" id="dashSidebar">
+      <div class="dash-sidebar-inner">
+        
+        <!-- Sidebar Brand Header -->
+        <div class="dash-sidebar-header">
+          <a href="index.html" class="dash-sidebar-logo" title="Back to Motora Homepage">
+            <div class="dash-logo-icon">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M3 13L4.5 9.5L7.5 8H16.5L19.5 9.5L21 13H3Z" fill="rgba(255,255,255,0.07)" stroke="rgba(255,255,255,0.78)" stroke-width=".95" stroke-linejoin="round"/><path d="M8.5 8L10 10.5H14L15.5 8" stroke="rgba(255,255,255,0.3)" stroke-width=".65"/><circle cx="7" cy="13" r="1.65" fill="#0a0d0b" stroke="rgba(255,255,255,0.6)" stroke-width=".75"/><circle cx="17" cy="13" r="1.65" fill="#0a0d0b" stroke="rgba(255,255,255,0.6)" stroke-width=".75"/><path d="M1 11C5.5 4 15 3 22 8" stroke="#5DC44A" stroke-width="1.6" stroke-linecap="round"/><line x1="7" y1="22" x2="14" y2="15" stroke="#5DC44A" stroke-width="2.2" stroke-linecap="round"/><path d="M13 13C11.5 10.5 13 7.5 16 7.5C18.5 7.5 19.5 10 18 12L16.5 10.5L15 12L16.5 13.5C14 14.5 13 14.5 13 13Z" fill="#5DC44A"/></svg>
+            </div>
+            <div class="dash-logo-text">
+              <div class="dash-logo-title">MOTO<span>RA</span></div>
+              <div class="dash-portal-tag">Customer Portal</div>
+            </div>
+          </a>
+          <button class="dash-sidebar-close-btn" id="dashSidebarCloseBtn" aria-label="Close sidebar">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:20px;height:20px;"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+
+        <!-- Sidebar User Profile Card -->
+        <div class="dash-sidebar-user">
+          <div class="dash-sidebar-avatar">DM</div>
+          <div class="dash-sidebar-user-details">
+            <div class="dash-sidebar-user-name">David Miller</div>
+            <div class="dash-sidebar-user-meta">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:12px;height:12px;"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              VIP Member #8042
+            </div>
+          </div>
+        </div>
+
+        <!-- Sidebar Navigation Menu -->
+        <nav class="dash-sidebar-nav" aria-label="Dashboard Navigation">
+          <div class="dash-nav-group-label">Portal Overview</div>
+          <ul class="dash-nav-list">
+            <li>
+              <a href="#dashHeaderSection" class="dash-nav-item active" data-nav-target="dashHeaderSection">
+                <span class="dash-nav-item-left">
+                  <span class="dash-nav-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+                  </span>
+                  <span>Overview</span>
+                </span>
+                <span class="dash-nav-badge badge-dot"></span>
+              </a>
+            </li>
+            <li>
+              <a href="#dashUpcomingSection" class="dash-nav-item" data-nav-target="dashUpcomingSection">
+                <span class="dash-nav-item-left">
+                  <span class="dash-nav-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                  </span>
+                  <span>Appointments</span>
+                </span>
+                <span class="dash-nav-badge" id="sidebarApptBadge">1</span>
+              </a>
+            </li>
+            <li>
+              <a href="#dashVehicleInfoSection" class="dash-nav-item" data-nav-target="dashVehicleInfoSection">
+                <span class="dash-nav-item-left">
+                  <span class="dash-nav-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/></svg>
+                  </span>
+                  <span>My Vehicle</span>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a href="#dashHistorySection" class="dash-nav-item" data-nav-target="dashHistorySection">
+                <span class="dash-nav-item-left">
+                  <span class="dash-nav-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 14 14"/></svg>
+                  </span>
+                  <span>Service History</span>
+                </span>
+                <span class="dash-nav-badge" id="sidebarHistoryBadge">5</span>
+              </a>
+            </li>
+            <li>
+              <a href="#dashRemindersSection" class="dash-nav-item" data-nav-target="dashRemindersSection">
+                <span class="dash-nav-item-left">
+                  <span class="dash-nav-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+                  </span>
+                  <span>Health &amp; Telemetry</span>
+                </span>
+                <span class="dash-nav-badge" style="color:var(--primary-olive);">94%</span>
+              </a>
+            </li>
+            <li>
+              <a href="#dashQuickActionsSection" class="dash-nav-item" data-nav-target="dashQuickActionsSection">
+                <span class="dash-nav-item-left">
+                  <span class="dash-nav-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                  </span>
+                  <span>Quick Tools</span>
+                </span>
+              </a>
+            </li>
+          </ul>
+
+          <div class="dash-nav-group-label">Workshop Links</div>
+          <ul class="dash-nav-list">
+            <li>
+              <a href="services.html" class="dash-nav-item">
+                <span class="dash-nav-item-left">
+                  <span class="dash-nav-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                  </span>
+                  <span>All Services</span>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a href="contact.html" class="dash-nav-item">
+                <span class="dash-nav-item-left">
+                  <span class="dash-nav-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                  </span>
+                  <span>Location &amp; Support</span>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a href="admin-dashboard.html" class="dash-nav-item">
+                <span class="dash-nav-item-left">
+                  <span class="dash-nav-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
+                  </span>
+                  <span>Admin Portal</span>
+                </span>
+                <span class="badge badge-olive" style="font-size:0.65rem; padding:0.1rem 0.4rem;">Staff</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+
+        <!-- Sidebar Footer Action Group -->
+        <div class="dash-sidebar-footer">
+          <button class="btn btn-primary dash-btn-book-sidebar" data-open-modal="appointmentModal">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:16px;height:16px;"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            <span>Book New Service</span>
+          </button>
+          <div class="dash-sidebar-footer-actions">
+            <button class="dash-btn-logout-sidebar" onclick="handleCustomerLogout(event)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:14px;height:14px;"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+              <span>Sign Out</span>
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </aside>
+
+    <!-- =========================================================================
+         MAIN APPLICATION VIEWPORT
+         ========================================================================= -->
+    <div class="dash-app-main">
+
+      <!-- Modern Sticky Dashboard Topbar -->
+      <header class="dash-topbar">
+        <div class="dash-topbar-left">
+          <button class="dash-hamburger-btn" id="dashMobileToggle" aria-label="Open sidebar navigation menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <div class="dash-breadcrumbs">
+            <a href="index.html" class="dash-breadcrumb-item">Motora</a>
+            <span class="dash-breadcrumb-sep">/</span>
+            <span class="dash-breadcrumb-item">Customer Portal</span>
+            <span class="dash-breadcrumb-sep">/</span>
+            <span class="dash-breadcrumb-current" id="dashBreadcrumbCar">2022 BMW 330i</span>
+          </div>
+        </div>
+
+        <div class="dash-topbar-right">
+          <!-- Live Telemetry Badge -->
+          <div class="dash-live-chip">
+            <span class="dash-live-dot"></span>
+            <span>Telemetry Live • Bay Ready</span>
+          </div>
+
+          <!-- Quick Search Filter -->
+          <div class="dash-search-box">
+            <span class="dash-search-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            </span>
+            <input type="text" id="topbarSearchInput" placeholder="Quick search services, invoices...">
+          </div>
+
+          <!-- Utility Toggles -->
+          <button class="nav-util-btn rtl-toggle-btn" aria-label="Toggle Text Direction" title="Switch to Right-to-Left layout">RTL</button>
+          <button class="nav-util-btn theme-toggle-btn" aria-label="Toggle Theme" title="Toggle Dark/Light Theme">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </button>
+
+          <!-- Topbar Schedule Action -->
+          <button class="btn btn-primary btn-sm dash-topbar-book-btn" data-open-modal="appointmentModal" style="display:inline-flex; align-items:center; gap:0.35rem; padding:0.45rem 0.9rem; font-size:0.8rem;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:14px;height:14px;"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            <span>Book Service</span>
+          </button>
+
+          <!-- User Profile Chip -->
+          <div class="dash-topbar-profile" onclick="handleCustomerLogout(event)" title="Click to Sign Out">
+            <div class="dash-topbar-avatar">DM</div>
+            <span class="dash-topbar-name">David M.</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Scrollable Dashboard Content Container -->
+      <main class="dash-content-container">
+
+        <!-- =====================================================================
+             TOP KPI STATS SUMMARY ROW
+             ===================================================================== -->
+        <div class="dash-kpi-grid">
+          <div class="dash-kpi-card">
+            <div class="dash-kpi-header">
+              <span class="dash-kpi-title">Vehicle Health Status</span>
+              <div class="dash-kpi-icon icon-green">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+              </div>
+            </div>
+            <div class="dash-kpi-value">94%</div>
+            <div class="dash-kpi-meta">
+              <span class="dash-kpi-trend-pill">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:12px;height:12px;"><polyline points="18 15 12 9 6 15"/></svg>
+                Optimal
+              </span>
+              <span>• 0 Fault Codes</span>
+            </div>
+          </div>
+
+          <div class="dash-kpi-card">
+            <div class="dash-kpi-header">
+              <span class="dash-kpi-title">Next Due Service</span>
+              <div class="dash-kpi-icon icon-amber">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              </div>
+            </div>
+            <div class="dash-kpi-value" style="font-size:1.45rem;">Aug 24, 2026</div>
+            <div class="dash-kpi-meta">
+              <span style="color:#B58428; font-weight:700;">Due in 3 weeks</span>
+              <span>• Synthetic Oil</span>
+            </div>
+          </div>
+
+          <div class="dash-kpi-card">
+            <div class="dash-kpi-header">
+              <span class="dash-kpi-title">Active Bookings</span>
+              <div class="dash-kpi-icon icon-blue">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/></svg>
+              </div>
+            </div>
+            <div class="dash-kpi-value" id="dashKpiApptCount">1 Active</div>
+            <div class="dash-kpi-meta">
+              <span class="dash-kpi-trend-pill" style="color:#3A7CA5;">Confirmed</span>
+              <span>• Master Bay Marcus V.</span>
+            </div>
+          </div>
+
+          <div class="dash-kpi-card">
+            <div class="dash-kpi-header">
+              <span class="dash-kpi-title">Logged Service History</span>
+              <div class="dash-kpi-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+              </div>
+            </div>
+            <div class="dash-kpi-value" id="dashKpiHistoryCount">5 Records</div>
+            <div class="dash-kpi-meta">
+              <span style="color:var(--primary-olive); font-weight:700;">$997 Total</span>
+              <span>• Verified Digital Log</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- =====================================================================
+             SECTION 1 (DASHBOARD): WELCOME / CUSTOMER PROFILE HEADER
+             ===================================================================== -->
+        <div class="dash-welcome-card" id="dashHeaderSection">
+          <div class="dash-welcome-grid">
+            <div class="dash-user-avatar">DM</div>
+            <div class="dash-user-info">
+              <div class="dash-user-greeting">Customer Service Portal</div>
+              <h1 class="dash-user-name">Welcome Back, David Miller</h1>
+              <div class="dash-user-meta">
+                <span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/></svg>
+                  Active: <strong id="dashUserCarBanner">2022 BMW 330i M Sport</strong>
+                </span>
+                <span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                  MOTORA VIP Member #8042
+                </span>
+                <span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                  Next Due: <strong style="color:var(--primary-olive);">Aug 24, 2026</strong>
+                </span>
+              </div>
+            </div>
+
+            <div class="dash-stats-pills">
+              <div class="dash-stat-pill">
+                <div class="dash-stat-pill-val" style="color:var(--primary-olive);">94%</div>
+                <div class="dash-stat-pill-lbl">Vehicle Health</div>
+              </div>
+              <div class="dash-stat-pill">
+                <div class="dash-stat-pill-val" id="dashStatServicesCount">5</div>
+                <div class="dash-stat-pill-lbl">Services Logged</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- =====================================================================
+             SECTION 2 (DASHBOARD): UPCOMING APPOINTMENTS
+             ===================================================================== -->
+        <section class="dash-card" id="dashUpcomingSection">
+          <div class="dash-card-header">
+            <div class="dash-card-title-group">
+              <div class="dash-card-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              </div>
+              <h2 class="dash-card-title">Active Upcoming Appointments</h2>
+            </div>
+            <button class="btn btn-primary btn-sm" data-open-modal="appointmentModal">
+              + Schedule Another Service
+            </button>
+          </div>
+
+          <div id="dashAppointmentsList">
+            <!-- Dynamic JS rendered appointments -->
+          </div>
+        </section>
+
+        <!-- =====================================================================
+             SECTION 3 (DASHBOARD): VEHICLE INFORMATION & DIGITAL LOG CARD
+             ===================================================================== -->
+        <section class="dash-card" id="dashVehicleInfoSection">
+          <div class="dash-card-header">
+            <div class="dash-card-title-group">
+              <div class="dash-card-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/></svg>
+              </div>
+              <h2 class="dash-card-title">Registered Vehicle Specifications</h2>
+            </div>
+            <button class="btn btn-outline-olive btn-sm" id="btnOpenEditVehicle">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:14px;height:14px;"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+              Update Vehicle Details
+            </button>
+          </div>
+
+          <div class="vehicle-specs-grid">
+            <div class="vehicle-visual-box">
+              <img src="https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=800&q=80" alt="Active Vehicle - BMW 330i">
+              <div class="vehicle-plate-overlay" id="dashCarPlate">MOT-7821</div>
+            </div>
+
+            <div class="vehicle-specs-list">
+              <div class="spec-item">
+                <div class="spec-lbl">Vehicle Make &amp; Model</div>
+                <div class="spec-val" id="dashCarModel">2022 BMW 330i M Sport</div>
+              </div>
+
+              <div class="spec-item">
+                <div class="spec-lbl">Current Odometer</div>
+                <div class="spec-val" id="dashCarMileage">42,850 km</div>
+              </div>
+
+              <div class="spec-item">
+                <div class="spec-lbl">Chassis / VIN Number</div>
+                <div class="spec-val" id="dashCarVin" style="font-family:monospace; font-size:0.875rem;">WBA5R7C58NF109283</div>
+              </div>
+
+              <div class="spec-item">
+                <div class="spec-lbl">Engine Configuration</div>
+                <div class="spec-val" id="dashCarEngine">2.0L Turbo Inline-4</div>
+              </div>
+
+              <div class="spec-item">
+                <div class="spec-lbl">Transmission Specification</div>
+                <div class="spec-val" id="dashCarTrans">8-Speed Steptronic Sport</div>
+              </div>
+
+              <div class="spec-item">
+                <div class="spec-lbl">Fuel &amp; Octane Grade</div>
+                <div class="spec-val">Premium 98 Unleaded</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- =====================================================================
+             SECTION 4 (DASHBOARD): VEHICLE SERVICE HISTORY TIMELINE & TABLE
+             ===================================================================== -->
+        <section class="dash-card" id="dashHistorySection">
+          <div class="dash-card-header">
+            <div class="dash-card-title-group">
+              <div class="dash-card-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 14 14"/></svg>
+              </div>
+              <h2 class="dash-card-title">Complete Vehicle Service History Timeline</h2>
+            </div>
+            <button class="btn btn-outline btn-sm" id="btnQuickHistoryPdf">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:14px;height:14px;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Download Service PDF
+            </button>
+          </div>
+
+          <!-- Filter & Search Controls -->
+          <div class="history-controls">
+            <input type="text" id="historySearchInput" class="history-search-input" placeholder="Search service history by keyword or invoice...">
+            
+            <select id="historyCategoryFilter" class="quick-bar-select" style="min-width:180px;">
+              <option value="all">All Service Categories</option>
+              <option value="oil">Oil &amp; Filter</option>
+              <option value="brakes">Brakes &amp; Safety</option>
+              <option value="ac">Climate &amp; AC</option>
+              <option value="tyres">Tyres &amp; Alignment</option>
+              <option value="inspection">Diagnostics &amp; Health</option>
+            </select>
+          </div>
+
+          <div class="history-table-wrap">
+            <table class="history-table">
+              <thead>
+                <tr>
+                  <th>Service Date</th>
+                  <th>Service Performed &amp; ID</th>
+                  <th>Mileage</th>
+                  <th>Assigned Tech</th>
+                  <th>Total Cost</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="historyTableBody">
+                <!-- JS rendered rows -->
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- =====================================================================
+             SECTION 5 (DASHBOARD): MAINTENANCE REMINDERS & COMPONENT HEALTH
+             ===================================================================== -->
+        <section class="dash-card" id="dashRemindersSection">
+          <div class="dash-card-header">
+            <div class="dash-card-title-group">
+              <div class="dash-card-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+              </div>
+              <h2 class="dash-card-title">Preventative Component Health &amp; Due Dates</h2>
+            </div>
+            <span class="badge badge-olive">Live Telemetry Estimation</span>
+          </div>
+
+          <div class="reminders-grid">
+            
+            <!-- Component 1: Brake Pads -->
+            <div class="reminder-card">
+              <div>
+                <div class="reminder-top">
+                  <div class="reminder-icon-box">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v8"/></svg>
+                  </div>
+                  <span class="badge badge-confirmed">Good</span>
+                </div>
+                <h4 class="reminder-title">Brake Pad Thickness</h4>
+                <div class="reminder-due-text">Approx. 18,000 km remaining</div>
+                
+                <div class="health-progress-wrap">
+                  <div class="health-progress-meta">
+                    <span>Friction Pad Life</span>
+                    <strong>68%</strong>
+                  </div>
+                  <div class="health-progress-bar">
+                    <div class="health-progress-fill" style="width:68%;"></div>
+                  </div>
+                </div>
+              </div>
+              <button class="btn btn-outline-olive btn-sm" data-open-modal="appointmentModal" data-service-name="Brake Pad & Rotor Overhaul">Schedule Brake Check</button>
+            </div>
+
+            <!-- Component 2: Engine Oil -->
+            <div class="reminder-card">
+              <div>
+                <div class="reminder-top">
+                  <div class="reminder-icon-box">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83"/></svg>
+                  </div>
+                  <span class="badge badge-pending">Due Soon</span>
+                </div>
+                <h4 class="reminder-title">Synthetic Engine Oil</h4>
+                <div class="reminder-due-text">Due in 1,150 km or 3 weeks</div>
+                
+                <div class="health-progress-wrap">
+                  <div class="health-progress-meta">
+                    <span>Viscosity Life</span>
+                    <strong style="color:#B58428;">22%</strong>
+                  </div>
+                  <div class="health-progress-bar">
+                    <div class="health-progress-fill status-warning" style="width:22%;"></div>
+                  </div>
+                </div>
+              </div>
+              <button class="btn btn-primary btn-sm" data-open-modal="appointmentModal" data-service-name="Full Synthetic Oil Change">Book Oil Service</button>
+            </div>
+
+            <!-- Component 3: Cabin Filter -->
+            <div class="reminder-card">
+              <div>
+                <div class="reminder-top">
+                  <div class="reminder-icon-box">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+                  </div>
+                  <span class="badge badge-confirmed">Optimal</span>
+                </div>
+                <h4 class="reminder-title">Cabin &amp; Air Filter</h4>
+                <div class="reminder-due-text">Replaced at last major service</div>
+                
+                <div class="health-progress-wrap">
+                  <div class="health-progress-meta">
+                    <span>Filtration Efficiency</span>
+                    <strong>85%</strong>
+                  </div>
+                  <div class="health-progress-bar">
+                    <div class="health-progress-fill" style="width:85%;"></div>
+                  </div>
+                </div>
+              </div>
+              <button class="btn btn-outline-olive btn-sm" data-open-modal="appointmentModal" data-service-name="Air Conditioning Recharge">Filter Replacement</button>
+            </div>
+
+            <!-- Component 4: 12V Battery -->
+            <div class="reminder-card">
+              <div>
+                <div class="reminder-top">
+                  <div class="reminder-icon-box">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                  </div>
+                  <span class="badge badge-confirmed">Healthy</span>
+                </div>
+                <h4 class="reminder-title">12V AGM Battery Health</h4>
+                <div class="reminder-due-text">Output 12.6V &bull; 740 CCA test</div>
+                
+                <div class="health-progress-wrap">
+                  <div class="health-progress-meta">
+                    <span>Charge Holding</span>
+                    <strong>94%</strong>
+                  </div>
+                  <div class="health-progress-bar">
+                    <div class="health-progress-fill" style="width:94%;"></div>
+                  </div>
+                </div>
+              </div>
+              <button class="btn btn-outline-olive btn-sm" data-open-modal="appointmentModal" data-service-name="Battery Diagnostics & Replacement">Battery Diagnostics</button>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- =====================================================================
+             SECTION 6 (DASHBOARD): QUICK ACTIONS CENTER
+             ===================================================================== -->
+        <section class="dash-card" id="dashQuickActionsSection">
+          <div class="dash-card-header">
+            <div class="dash-card-title-group">
+              <div class="dash-card-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+              </div>
+              <h2 class="dash-card-title">Quick Action Hub</h2>
+            </div>
+            <span style="font-size:0.8125rem; color:var(--text-muted);">One-click customer operations</span>
+          </div>
+
+          <div class="quick-actions-grid">
+            
+            <button class="dash-action-btn" data-open-modal="appointmentModal">
+              <div class="dash-action-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              </div>
+              <div class="dash-action-label">Book New Service</div>
+            </button>
+
+            <button class="dash-action-btn" id="btnDashEditVehicleAction" onclick="document.getElementById('btnOpenEditVehicle').click();">
+              <div class="dash-action-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+              </div>
+              <div class="dash-action-label">Update Specs</div>
+            </button>
+
+            <button class="dash-action-btn" id="btnQuickRoadside">
+              <div class="dash-action-icon" style="color:#C93B3B;">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              </div>
+              <div class="dash-action-label">Emergency Tow</div>
+            </button>
+
+            <a href="contact.html" class="dash-action-btn">
+              <div class="dash-action-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              </div>
+              <div class="dash-action-label">Workshop Hours</div>
+            </a>
+
+            <a href="services.html" class="dash-action-btn">
+              <div class="dash-action-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+              </div>
+              <div class="dash-action-label">Service Pricing</div>
+            </a>
+
+            <a href="#" onclick="handleCustomerLogout(event)" class="dash-action-btn" style="border-color:rgba(201, 59, 59, 0.3);">
+              <div class="dash-action-icon" style="background:rgba(201, 59, 59, 0.1); color:var(--status-alert);">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+              </div>
+              <div class="dash-action-label" style="color:var(--status-alert);">Sign Out</div>
+            </a>
+
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MODAL 1: EDIT VEHICLE DETAILS (LOCALSTORAGE SYNC)
+       ========================================================================= -->
+  <div class="modal-overlay" id="editVehicleModal">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 class="modal-title">Update Vehicle Specifications</h3>
+        <button class="modal-close-btn" data-close-modal>&times;</button>
+      </div>
+      <form id="editVehicleForm">
+        <div class="modal-body">
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="editMake">Vehicle Make <span class="req">*</span></label>
+              <input type="text" id="editMake" class="form-control" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="editModel">Model Name <span class="req">*</span></label>
+              <input type="text" id="editModel" class="form-control" required>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="editYear">Model Year <span class="req">*</span></label>
+              <input type="text" id="editYear" class="form-control" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="editLicense">License Plate <span class="req">*</span></label>
+              <input type="text" id="editLicense" class="form-control" required>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="editMileage">Current Mileage (km) <span class="req">*</span></label>
+              <input type="text" id="editMileage" class="form-control" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="editVin">VIN Chassis Number <span class="req">*</span></label>
+              <input type="text" id="editVin" class="form-control" required>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" data-close-modal>Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Specifications</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MODAL 2: RESCHEDULE APPOINTMENT
+       ========================================================================= -->
+  <div class="modal-overlay" id="rescheduleModal">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 class="modal-title">Reschedule Appointment Slot</h3>
+        <button class="modal-close-btn" data-close-modal>&times;</button>
+      </div>
+      <form id="rescheduleForm">
+        <div class="modal-body">
+          <p style="font-size:0.875rem; color:var(--text-secondary); margin-bottom:1.25rem;">
+            Select a new date and arrival time slot. Our bay schedule will update immediately.
+          </p>
+          <div class="form-group">
+            <label class="form-label" for="rescheduleDate">New Appointment Date <span class="req">*</span></label>
+            <input type="date" id="rescheduleDate" class="form-control" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="rescheduleTime">Preferred Time Slot</label>
+            <select id="rescheduleTime" class="form-control">
+              <option value="08:30 AM">08:30 AM (Early Drop-off)</option>
+              <option value="10:00 AM">10:00 AM (Morning Diagnostic Bay)</option>
+              <option value="01:30 PM">01:30 PM (Afternoon Express)</option>
+              <option value="04:30 PM">04:30 PM (Late Afternoon Slot)</option>
+            </select>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" data-close-modal>Cancel</button>
+          <button type="submit" class="btn btn-primary">Update Appointment</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MODAL 3: INVOICE DETAILS PREVIEW
+       ========================================================================= -->
+  <div class="modal-overlay" id="invoiceModal">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 class="modal-title">Service Invoice &bull; <span id="invModalId">INV-2026-0182</span></h3>
+        <button class="modal-close-btn" data-close-modal>&times;</button>
+      </div>
+      <div class="modal-body">
+        <div style="background:var(--bg-light); border-radius:var(--radius-sm); padding:1.25rem; margin-bottom:1.25rem; font-size:0.875rem;">
+          <div style="display:flex; justify-content:space-between; margin-bottom:0.5rem;">
+            <span style="color:var(--text-muted);">Service Completed:</span>
+            <strong id="invModalService" style="color:var(--text-primary);">Full Synthetic Oil Change</strong>
+          </div>
+          <div style="display:flex; justify-content:space-between; margin-bottom:0.5rem;">
+            <span style="color:var(--text-muted);">Date Recorded:</span>
+            <strong id="invModalDate">2026-02-15</strong>
+          </div>
+          <div style="display:flex; justify-content:space-between; margin-bottom:0.5rem;">
+            <span style="color:var(--text-muted);">Odometer at Service:</span>
+            <strong id="invModalMileage">38,200 km</strong>
+          </div>
+          <div style="display:flex; justify-content:space-between; margin-bottom:0.5rem;">
+            <span style="color:var(--text-muted);">Lead Technician:</span>
+            <strong id="invModalTech">Marcus Vance</strong>
+          </div>
+          <div style="display:flex; justify-content:space-between; border-top:1px solid var(--border-light); padding-top:0.5rem; margin-top:0.5rem; font-size:1.05rem;">
+            <span style="font-weight:700;">Total Paid:</span>
+            <strong id="invModalCost" style="color:var(--primary-olive);">$189.00</strong>
+          </div>
+        </div>
+
+        <div>
+          <h4 style="font-size:0.95rem; font-weight:700; margin-bottom:0.35rem;">Master Technician Notes</h4>
+          <p id="invModalNotes" style="font-size:0.875rem; color:var(--text-secondary); line-height:1.5;">
+            Castrol Edge 5W-30 Titanium FST used. OEM Mahle oil filter replaced. Multi-point inspection passed 100%.
+          </p>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" data-close-modal>Close</button>
+        <button type="button" class="btn btn-primary" onclick="showToast('Printing Invoice', 'Downloading high-resolution tax invoice PDF.', 'success');">Print Invoice</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Global Booking Modal -->
+  <div class="modal-overlay" id="appointmentModal">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 class="modal-title">Book Service Appointment</h3>
+        <button class="modal-close-btn" data-close-modal>&times;</button>
+      </div>
+      <form id="globalAppointmentForm">
+        <div class="modal-body">
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="modalName">Full Name <span class="req">*</span></label>
+              <input type="text" id="modalName" class="form-control" value="David Miller" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="modalPhone">Phone Number <span class="req">*</span></label>
+              <input type="tel" id="modalPhone" class="form-control" value="(555) 234-5678" required>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="modalCar">Vehicle Make &amp; Year <span class="req">*</span></label>
+              <input type="text" id="modalCar" class="form-control" value="2022 BMW 330i M Sport" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="modalServiceSelect">Service Required <span class="req">*</span></label>
+              <select id="modalServiceSelect" class="form-control">
+                <option value="Full Synthetic Oil Change">Full Synthetic Oil Change ($89+)</option>
+                <option value="Brake Pad & Rotor Overhaul">Brake Pad & Rotor Overhaul ($149+)</option>
+                <option value="Air Conditioning Recharge">Air Conditioning Recharge ($119+)</option>
+                <option value="Tyre Rotation & Wheel Balancing">Tyre Rotation & Balancing ($59+)</option>
+                <option value="Battery Diagnostics & Replacement">Battery Diagnostics & Replacement ($79+)</option>
+                <option value="50-Point Digital Health Audit">50-Point Digital Health Audit ($69+)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="modalDate">Preferred Date <span class="req">*</span></label>
+              <input type="date" id="modalDate" class="form-control" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="modalTime">Preferred Time Slot</label>
+              <select id="modalTime" class="form-control">
+                <option value="08:30 AM">08:30 AM (Early Drop-off)</option>
+                <option value="10:00 AM">10:00 AM (Morning Bay)</option>
+                <option value="01:30 PM">01:30 PM (Afternoon Express)</option>
+                <option value="04:00 PM">04:00 PM (Late Slot)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" data-close-modal>Cancel</button>
+          <button type="submit" class="btn btn-primary">Confirm Booking</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container handled by components.css / main.js -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Scripts -->
+  <script src="js/main.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script>
+    function handleCustomerLogout(e) {
+      if (e) e.preventDefault();
+      localStorage.removeItem('apex_user');
+      showToast('🔒 Signed out of Vehicle Portal. Redirecting...');
+      setTimeout(() => window.location.href = 'login.html', 700);
+    }
+  </script>
+</body>
+</html>

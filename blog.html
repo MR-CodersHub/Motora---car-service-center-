@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Auto Care Blog & Maintenance Guides | Motora</title>
+  <meta name="description" content="Expert automotive maintenance tips, brake safety advice, synthetic oil guide, and interactive car problem symptom troubleshooter.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  
+  <!-- CSS Stylesheets -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+
+
+  <!-- Header -->
+  <header class="main-header">
+    <div class="container">
+      <div class="header-inner">
+        <a href="index.html" class="brand-logo">
+          <div class="logo-icon-box">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M3 13L4.5 9.5L7.5 8H16.5L19.5 9.5L21 13H3Z" fill="rgba(255,255,255,0.07)" stroke="rgba(255,255,255,0.78)" stroke-width=".95" stroke-linejoin="round"/><path d="M8.5 8L10 10.5H14L15.5 8" stroke="rgba(255,255,255,0.3)" stroke-width=".65"/><circle cx="7" cy="13" r="1.65" fill="#0a0d0b" stroke="rgba(255,255,255,0.6)" stroke-width=".75"/><circle cx="17" cy="13" r="1.65" fill="#0a0d0b" stroke="rgba(255,255,255,0.6)" stroke-width=".75"/><path d="M1 11C5.5 4 15 3 22 8" stroke="#5DC44A" stroke-width="1.6" stroke-linecap="round"/><line x1="7" y1="22" x2="14" y2="15" stroke="#5DC44A" stroke-width="2.2" stroke-linecap="round"/><path d="M13 13C11.5 10.5 13 7.5 16 7.5C18.5 7.5 19.5 10 18 12L16.5 10.5L15 12L16.5 13.5C14 14.5 13 14.5 13 13Z" fill="#5DC44A"/></svg>
+          </div>
+          <div class="brand-text">
+            <div class="brand-title">MOTO<span>RA</span></div>
+            <div class="brand-subtitle brand-tagline">DRIVE <span class="tagline-dot">&#8226;</span> MAINTAIN <span class="tagline-dot">&#8226;</span> STAY AHEAD</div>
+          </div>
+        </a>
+
+        <nav class="nav-menu" aria-label="Main Navigation">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="home-2.html" class="nav-link">Home 2</a>
+          <a href="about.html" class="nav-link">About</a>
+          <a href="services.html" class="nav-link">Services</a>
+          <a href="blog.html" class="nav-link active">Blog</a>
+          <a href="contact.html" class="nav-link">Contact</a>
+        </nav>
+
+        <div class="header-actions">
+          <button class="nav-util-btn rtl-toggle-btn" aria-label="Toggle Text Direction" title="Switch to Right-to-Left layout">RTL</button>
+          <button class="nav-util-btn theme-toggle-btn" aria-label="Toggle Theme" title="Toggle Dark/Light Theme">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </button>
+
+          <!-- Account Dropdown -->
+          <div class="account-dropdown-wrap">
+            <button class="nav-util-btn account-toggle-btn" id="accountDropdownBtn" aria-label="User Account Menu" aria-haspopup="true" aria-expanded="false" title="Account Menu">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                <circle cx="12" cy="7" r="4" />
+              </svg>
+            </button>
+            <div class="account-dropdown-menu" id="accountDropdownMenu" role="menu">
+              <div class="account-dropdown-header">
+                <div class="account-user-name">Guest User</div>
+                <div class="account-user-role">Sign in to access your portal</div>
+              </div>
+              <div class="account-dropdown-divider"></div>
+              <a href="login.html" class="account-dropdown-item" role="menuitem">
+                <div class="account-item-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
+                </div>
+                <div>
+                  <div class="account-item-title">Login / Sign Up</div>
+                  <div class="account-item-desc">Access or create account</div>
+                </div>
+              </a>
+              <a href="dashboard.html" class="account-dropdown-item" role="menuitem">
+                <div class="account-item-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
+                </div>
+                <div>
+                  <div class="account-item-title">User Dashboard</div>
+                  <div class="account-item-desc">Vehicle specs, health &amp; bookings</div>
+                </div>
+              </a>
+              <a href="admin-dashboard.html" class="account-dropdown-item" role="menuitem">
+                <div class="account-item-icon admin-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                </div>
+                <div>
+                  <div class="account-item-title">Admin Dashboard</div>
+                  <div class="account-item-desc">Shop overview, bays &amp; tech logs</div>
+                </div>
+              </a>
+            </div>
+          </div>
+
+          <button class="btn btn-primary btn-sm" data-open-modal="appointmentModal">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            Book Appointment
+          </button>
+          <button class="mobile-toggle" aria-label="Toggle Mobile Menu">
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <div class="mobile-nav-overlay"></div>
+  <div class="mobile-drawer">
+    <div class="mobile-drawer-header">
+      <a href="index.html" class="brand-logo">
+        <div class="logo-icon-box">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M3 13L4.5 9.5L7.5 8H16.5L19.5 9.5L21 13H3Z" fill="rgba(255,255,255,0.07)" stroke="rgba(255,255,255,0.78)" stroke-width=".95" stroke-linejoin="round"/><path d="M8.5 8L10 10.5H14L15.5 8" stroke="rgba(255,255,255,0.3)" stroke-width=".65"/><circle cx="7" cy="13" r="1.65" fill="#0a0d0b" stroke="rgba(255,255,255,0.6)" stroke-width=".75"/><circle cx="17" cy="13" r="1.65" fill="#0a0d0b" stroke="rgba(255,255,255,0.6)" stroke-width=".75"/><path d="M1 11C5.5 4 15 3 22 8" stroke="#5DC44A" stroke-width="1.6" stroke-linecap="round"/><line x1="7" y1="22" x2="14" y2="15" stroke="#5DC44A" stroke-width="2.2" stroke-linecap="round"/><path d="M13 13C11.5 10.5 13 7.5 16 7.5C18.5 7.5 19.5 10 18 12L16.5 10.5L15 12L16.5 13.5C14 14.5 13 14.5 13 13Z" fill="#5DC44A"/></svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-title">MOTO<span>RA</span></div>
+          <div class="brand-subtitle brand-tagline">DRIVE <span class="tagline-dot">&#8226;</span> MAINTAIN <span class="tagline-dot">&#8226;</span> STAY AHEAD</div>
+        </div>
+      </a>
+      <button class="mobile-close-btn" aria-label="Close menu">&times;</button>
+    </div>
+    <div class="mobile-nav-links">
+      <a href="index.html" class="mobile-nav-link">Home <span>&rarr;</span></a>
+      <a href="home-2.html" class="mobile-nav-link">Home 2 <span>&rarr;</span></a>
+      <a href="about.html" class="mobile-nav-link">About Us <span>&rarr;</span></a>
+      <a href="services.html" class="mobile-nav-link">Services <span>&rarr;</span></a>
+      <a href="blog.html" class="mobile-nav-link active">Blog & Tips <span>&rarr;</span></a>
+      <a href="contact.html" class="mobile-nav-link">Contact & Location <span>&rarr;</span></a>
+      <a href="login.html" class="mobile-nav-link">Login / Sign Up <span>&rarr;</span></a>
+      <a href="dashboard.html" class="mobile-nav-link">Customer Dashboard <span>&rarr;</span></a>
+      <a href="admin-dashboard.html" class="mobile-nav-link">Admin Dashboard <span>&rarr;</span></a>
+    </div>
+    <div class="mobile-drawer-footer">
+      <div style="display:flex; gap:0.5rem; margin-bottom:0.75rem;">
+        <button class="nav-util-btn rtl-toggle-btn" style="flex:1;" aria-label="Toggle Text Direction">RTL</button>
+        <button class="nav-util-btn theme-toggle-btn" style="flex:1;" aria-label="Toggle Theme">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+      </div>
+      <button class="btn btn-primary btn-block" data-open-modal="appointmentModal">Book Service Now</button>
+    </div>
+  </div>
+
+  <main>
+    <!-- =========================================================================
+         SECTION 1 (BLOG): BLOG HERO & TOPIC FILTER
+         ========================================================================= -->
+    <section class="page-hero" id="blogHero">
+      <div class="container">
+        <div class="breadcrumbs">
+          <a href="index.html">Home</a> &gt; <span class="current">Car Care &amp; Maintenance Insights</span>
+        </div>
+        <h1 class="page-hero-title">Automotive Insights &amp; Care Guides</h1>
+        <p class="page-hero-desc">
+          Practical vehicle maintenance tips, warning sign diagnostics, and technical explainers written by ASE certified master mechanics.
+        </p>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         SECTION 2 (BLOG): FEATURED HERO ARTICLE
+         ========================================================================= -->
+    <section class="section-py-lg" id="featuredArticle">
+      <div class="container">
+        
+        <!-- Filter & Search Bar -->
+        <div class="blog-toolbar">
+          <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+            <button class="filter-btn blog-filter-btn active" data-category="all">All Topics</button>
+            <button class="filter-btn blog-filter-btn" data-category="oil">Engine &amp; Oil</button>
+            <button class="filter-btn blog-filter-btn" data-category="brakes">Brakes &amp; Tyres</button>
+            <button class="filter-btn blog-filter-btn" data-category="electrical">Battery &amp; Electrical</button>
+            <button class="filter-btn blog-filter-btn" data-category="climate">Climate Care</button>
+          </div>
+
+          <div class="blog-search-wrap">
+            <span class="blog-search-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            </span>
+            <input type="text" id="blogSearchInput" class="form-control blog-search-input" placeholder="Search maintenance articles...">
+          </div>
+        </div>
+
+        <!-- Featured Article Card -->
+        <div class="featured-blog-card">
+          <div class="featured-blog-img-wrap">
+            <img src="https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?auto=format&fit=crop&w=1000&q=80" alt="Motor Oil Pouring" class="featured-blog-img">
+            <span class="blog-category-tag">Featured Guide</span>
+          </div>
+          <div class="featured-blog-content">
+            <div class="blog-meta">
+              <span class="blog-meta-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                7 Min Read
+              </span>
+              <span class="blog-meta-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                August 12, 2026
+              </span>
+              <span class="blog-meta-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                Marcus Vance, Lead Tech
+              </span>
+            </div>
+            <h2 style="font-size:clamp(1.5rem, 2.5vw, 2rem); font-weight:800; margin-bottom:1rem; line-height:1.25;">
+              When Should You Change Your Engine Oil? Full Synthetic vs Conventional Breakdown
+            </h2>
+            <p class="blog-excerpt">
+              Modern turbocharged engines operate under extreme thermal pressures and tighter bearing clearances. Understanding viscosity ratings, detergent additive depletion, and the exact mileage thresholds for your driving conditions can save thousands in timing chain and piston ring wear.
+            </p>
+            <div style="display:flex; align-items:center; gap:1.25rem; flex-wrap:wrap;">
+              <button class="btn btn-primary" data-open-modal="appointmentModal" data-service-name="Full Synthetic Oil Change">Book Oil Service</button>
+              <button class="btn btn-outline" data-open-article="oil-change-guide">Read Full Article <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="width:16px;height:16px;margin-left:4px;"><polyline points="9 18 15 12 9 6"/></svg></button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         SECTION 3 (BLOG): LATEST MAINTENANCE ARTICLES GRID
+         ========================================================================= -->
+    <section class="section-py bg-light" style="background-color: var(--bg-light);" id="articlesGrid">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-tag">Essential Knowledge</div>
+          <h2 class="section-title">Latest Automotive Articles</h2>
+          <p class="section-desc">Practical explanations to help you identify early mechanical symptoms and avoid roadside breakdowns.</p>
+        </div>
+
+        <div class="responsive-grid-3">
+          
+          <!-- Article 1: Brakes -->
+          <div class="blog-card blog-grid-item" data-category="brakes" data-open-article="brake-warning-signs">
+            <div class="blog-img-wrap">
+              <img src="https://images.unsplash.com/photo-1583121274602-3e2820c69888?auto=format&fit=crop&w=800&q=80" alt="Brake pad inspection" class="blog-img" loading="lazy">
+              <span class="blog-category-tag">Brake Safety</span>
+            </div>
+            <div class="blog-body">
+              <div class="blog-meta">
+                <span class="blog-meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 5 Min Read</span>
+                <span class="blog-meta-item">Aug 4, 2026</span>
+              </div>
+              <h3 class="blog-title">5 Brake Warning Signs You Should Never Ignore</h3>
+              <p class="blog-excerpt">From metallic squeals and soft pedal feel to ABS shudder: how to diagnose worn friction pads, glazed rotor discs, and aerated hydraulic fluid.</p>
+              <a href="#" class="blog-read-more" data-open-article="brake-warning-signs">Read Full Article <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></a>
+            </div>
+          </div>
+
+          <!-- Article 2: Tyres -->
+          <div class="blog-card blog-grid-item" data-category="brakes" data-open-article="tyre-rotation-guide">
+            <div class="blog-img-wrap">
+              <img src="https://images.unsplash.com/photo-1544829099-b9a0c07fad1a?auto=format&fit=crop&w=800&q=80" alt="Tyre Tread" class="blog-img" loading="lazy">
+              <span class="blog-category-tag">Tyre Care</span>
+            </div>
+            <div class="blog-body">
+              <div class="blog-meta">
+                <span class="blog-meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 4 Min Read</span>
+                <span class="blog-meta-item">Jul 28, 2026</span>
+              </div>
+              <h3 class="blog-title">How Often Should You Rotate Your Tyres?</h3>
+              <p class="blog-excerpt">Front tyres absorb up to 70% of steering friction and braking load. Learn why 8,000 to 10,000 km cross-rotations double your tyre tread lifespan.</p>
+              <a href="#" class="blog-read-more" data-open-article="tyre-rotation-guide">Read Full Article <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></a>
+            </div>
+          </div>
+
+          <!-- Article 3: AC -->
+          <div class="blog-card blog-grid-item" data-category="climate" data-open-article="ac-maintenance-tips">
+            <div class="blog-img-wrap">
+              <img src="assets/blog-ac-climate.jpg" alt="AC Maintenance" class="blog-img" loading="lazy">
+              <span class="blog-category-tag">AC &amp; Climate</span>
+            </div>
+            <div class="blog-body">
+              <div class="blog-meta">
+                <span class="blog-meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 6 Min Read</span>
+                <span class="blog-meta-item">Jul 15, 2026</span>
+              </div>
+              <h3 class="blog-title">AC Maintenance Tips for Peak Summer Cooling</h3>
+              <p class="blog-excerpt">Why your car air conditioning loses 8% gas naturally per year, how condenser airflow affects cooling, and how to eliminate musty mildew odors.</p>
+              <a href="#" class="blog-read-more" data-open-article="ac-maintenance-tips">Read Full Article <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></a>
+            </div>
+          </div>
+
+          <!-- Article 4: Battery -->
+          <div class="blog-card blog-grid-item" data-category="electrical" data-open-article="battery-warning-signs">
+            <div class="blog-img-wrap">
+              <img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=800&q=80" alt="Battery Health" class="blog-img" loading="lazy">
+              <span class="blog-category-tag">Battery &amp; Electric</span>
+            </div>
+            <div class="blog-body">
+              <div class="blog-meta">
+                <span class="blog-meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 5 Min Read</span>
+                <span class="blog-meta-item">Jun 30, 2026</span>
+              </div>
+              <h3 class="blog-title">Car Battery Warning Signs: Test Before It Dies</h3>
+              <p class="blog-excerpt">Automotive 12V batteries rarely fail without subtle signs. Understand slow cranking amps, sulfation symptoms, and battery management coding.</p>
+              <a href="#" class="blog-read-more" data-open-article="battery-warning-signs">Read Full Article <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></a>
+            </div>
+          </div>
+
+          <!-- Article 5: Warning Lights -->
+          <div class="blog-card blog-grid-item" data-category="electrical" data-open-article="warning-lights-decoded">
+            <div class="blog-img-wrap">
+              <img src="https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=800&q=80" alt="Engine Diagnostics" class="blog-img" loading="lazy">
+              <span class="blog-category-tag">Diagnostics</span>
+            </div>
+            <div class="blog-body">
+              <div class="blog-meta">
+                <span class="blog-meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 8 Min Read</span>
+                <span class="blog-meta-item">Jun 18, 2026</span>
+              </div>
+              <h3 class="blog-title">Understanding Dashboard Warning Lights</h3>
+              <p class="blog-excerpt">Yellow vs Red alert codes: an interactive breakdown of check engine lights, EPC, oil pressure warnings, and catalytic converter protection.</p>
+              <a href="#" class="blog-read-more" data-open-article="warning-lights-decoded">Read Full Article <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></a>
+            </div>
+          </div>
+
+          <!-- Article 6: Transmission -->
+          <div class="blog-card blog-grid-item" data-category="oil" data-open-article="transmission-fluid-guide">
+            <div class="blog-img-wrap">
+              <img src="https://images.unsplash.com/photo-1511919884226-fd3cad34687c?auto=format&fit=crop&w=800&q=80" alt="Transmission Fluid" class="blog-img" loading="lazy">
+              <span class="blog-category-tag">Driveline</span>
+            </div>
+            <div class="blog-body">
+              <div class="blog-meta">
+                <span class="blog-meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 6 Min Read</span>
+                <span class="blog-meta-item">May 29, 2026</span>
+              </div>
+              <h3 class="blog-title">The Myth of ‘Lifetime’ Transmission Fluid</h3>
+              <p class="blog-excerpt">Why gearbox manufacturers recommend fluid exchanges every 60k–80k km despite dealership claims of sealed lifetime maintenance.</p>
+              <a href="#" class="blog-read-more" data-open-article="transmission-fluid-guide">Read Full Article <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         SECTION 4 (BLOG): DIY VS PROFESSIONAL AUTO-CARE GUIDE
+         ========================================================================= -->
+    <section class="section-py" id="diySection">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-tag">Maintenance Protocol</div>
+          <h2 class="section-title">DIY Checks vs Professional Workshop Care</h2>
+          <p class="section-desc">Knowing what you can safely inspect at home versus what requires calibrated diagnostic bays protects your safety and vehicle warranty.</p>
+        </div>
+
+        <div class="responsive-grid-3">
+          
+          <!-- Card 1: Safe DIY -->
+          <div class="protocol-card protocol-card-diy">
+            <div>
+              <div class="protocol-top-bar">
+                <div class="protocol-icon-wrap">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:22px;height:22px;"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                </div>
+                <span class="protocol-badge">No Tools Required</span>
+              </div>
+              <h3 class="protocol-title">Safe Home Inspections (DIY)</h3>
+              <ul class="protocol-list">
+                <li class="protocol-item">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span><strong>Cold Tyre Pressures:</strong> Check monthly tyre PSI and inspect outer tread wear depth.</span>
+                </li>
+                <li class="protocol-item">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span><strong>Engine Oil Dipstick:</strong> Verify oil fill level and monitor color clarity between oil changes.</span>
+                </li>
+                <li class="protocol-item">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span><strong>Wiper &amp; Screen Wash:</strong> Top up seasonal washer fluid and wipe rubber blade edges with cloth.</span>
+                </li>
+                <li class="protocol-item">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span><strong>Lighting Walkaround:</strong> Verify brake lamps, indicators, and xenon reverse bulbs.</span>
+                </li>
+              </ul>
+            </div>
+            <div class="protocol-footer">
+              Recommended frequency: <strong>Every 2 to 4 Weeks</strong>
+            </div>
+          </div>
+
+          <!-- Card 2: Intermediate DIY -->
+          <div class="protocol-card protocol-card-mid">
+            <div>
+              <div class="protocol-top-bar">
+                <div class="protocol-icon-wrap">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:22px;height:22px;"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+                </div>
+                <span class="protocol-badge">Basic Hand Tools</span>
+              </div>
+              <h3 class="protocol-title">Intermediate DIY Care</h3>
+              <ul class="protocol-list">
+                <li class="protocol-item">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span><strong>Air &amp; Cabin Filters:</strong> Quick 15-minute air box replacement for maximum throttle airflow.</span>
+                </li>
+                <li class="protocol-item">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span><strong>Battery Terminal Cleaning:</strong> Wire-brush acidic corrosion and apply dielectric silicone seal.</span>
+                </li>
+                <li class="protocol-item">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span><strong>Handheld OBD-II Scan:</strong> Read and log pending diagnostic trouble codes via smartphone port.</span>
+                </li>
+                <li class="protocol-item">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span><strong>Spark Plug Gap Check:</strong> Inspect porcelain insulator tip color and electrode wear gap.</span>
+                </li>
+              </ul>
+            </div>
+            <div class="protocol-footer">
+              Recommended frequency: <strong>Every 6 Months</strong>
+            </div>
+          </div>
+
+          <!-- Card 3: Workshop Care -->
+          <div class="protocol-card protocol-card-pro">
+            <div>
+              <div class="protocol-top-bar">
+                <div class="protocol-icon-wrap">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:22px;height:22px;"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+                </div>
+                <span class="protocol-badge">Certified Tech Only</span>
+              </div>
+              <h3 class="protocol-title">Certified Workshop Rigs</h3>
+              <ul class="protocol-list">
+                <li class="protocol-item">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span><strong>Laser 3D Chassis Alignment:</strong> Optical wheel thrust, camber &amp; caster calibration on Hunter rack.</span>
+                </li>
+                <li class="protocol-item">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span><strong>Hydraulic Brake Pressure Bleed:</strong> High-pressure pneumatic flush and micrometer disc rotor checks.</span>
+                </li>
+                <li class="protocol-item">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span><strong>Hybrid / EV Battery Audit:</strong> High-voltage pack cell balancing, thermal loop check &amp; firmware.</span>
+                </li>
+                <li class="protocol-item">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span><strong>Automated AC Recovery:</strong> Sealed refrigerant recovery, electronic leak scan &amp; compressor oil.</span>
+                </li>
+              </ul>
+            </div>
+            <div class="protocol-footer">
+              Recommended frequency: <strong>Every 10,000 km or 12 Months</strong>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         SECTION 5 (BLOG): INTERACTIVE CAR PROBLEM TROUBLESHOOTING QUIZ
+         ========================================================================= -->
+    <section class="section-py" id="troubleshootingQuiz">
+      <div class="container">
+        <div class="quiz-widget-card">
+          <div class="section-header" style="margin-bottom:2rem;">
+            <div class="section-tag dark-tag">Interactive Diagnostic Tool</div>
+            <h2 class="section-title text-white">Car Symptom Troubleshooter</h2>
+            <p class="section-desc text-light">Select the symptom you are currently experiencing for an immediate mechanical diagnosis and suggested workshop protocol.</p>
+          </div>
+
+          <div class="quiz-options-grid">
+            <button class="quiz-option-btn" data-symptom="squeak_brakes">
+              High-pitched squealing when braking
+            </button>
+            <button class="quiz-option-btn" data-symptom="engine_light">
+              Check Engine light illuminated on dashboard
+            </button>
+            <button class="quiz-option-btn" data-symptom="ac_warm">
+              AC blows warm air or smells musty
+            </button>
+            <button class="quiz-option-btn" data-symptom="vibration">
+              Steering wheel shakes at highway speed
+            </button>
+            <button class="quiz-option-btn" data-symptom="slow_start">
+              Engine cranks sluggishly in the morning
+            </button>
+            <button class="quiz-option-btn" data-symptom="oil_smoke">
+              Dark smoke or burning oil smell under bonnet
+            </button>
+          </div>
+
+          <!-- Dynamic Result Box -->
+          <div class="quiz-result-box" id="quizResultBox">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:1rem; margin-bottom:1rem;">
+              <div>
+                <span class="badge badge-olive" style="margin-bottom:0.5rem;" id="quizResultUrgency">Urgency: High</span>
+                <h3 style="font-size:1.35rem; color:var(--text-inverse);" id="quizResultTitle">Brake System Wear</h3>
+              </div>
+              <button class="btn btn-primary" id="quizBookBtn" data-open-modal="appointmentModal">Book Priority Bay</button>
+            </div>
+            
+            <div class="milestones-2col-grid" style="font-size:0.9rem; border-top:1px solid var(--border-dark); padding-top:1.25rem;">
+              <div>
+                <div style="font-size:0.75rem; color:var(--text-dark-muted); text-transform:uppercase; font-weight:700;">Probable Mechanical Cause</div>
+                <div style="color:var(--text-inverse); margin-top:0.25rem;" id="quizResultCause">Worn brake friction pads touching rotor indicator clip.</div>
+              </div>
+              <div>
+                <div style="font-size:0.75rem; color:var(--text-dark-muted); text-transform:uppercase; font-weight:700;">Recommended Workshop Protocol</div>
+                <div style="color:#A9D49B; font-weight:600; margin-top:0.25rem;" id="quizResultRec">Brake Pad Replacement &amp; Rotor Resurfacing</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         SECTION 6 (BLOG): NEWSLETTER & PRIORITY APPOINTMENT CTA
+         ========================================================================= -->
+    <section class="section-py" style="padding-bottom:0;" id="blogFinalCta">
+      <div class="container">
+        <div class="cta-banner">
+          <h2 class="cta-banner-title">Stay Ahead of Unexpected Auto Repairs</h2>
+          <p class="cta-banner-desc">Subscribe to our monthly vehicle maintenance digest or reserve your diagnostic bay with our master technicians.</p>
+          <div class="cta-banner-actions">
+            <button class="btn btn-secondary btn-lg" data-open-modal="appointmentModal">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              Schedule Service Online
+            </button>
+            <a href="services.html" class="btn btn-outline-white btn-lg">Explore Service Menu &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Global Footer -->
+  <footer class="site-footer" style="margin-top: 5rem;">
+    <div class="container">
+      <div class="footer-grid">
+
+        <!-- Col 1: Brand -->
+        <div>
+          <a href="index.html" class="brand-logo" style="margin-bottom: 1rem;">
+            <div class="logo-icon-box">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M3 13L4.5 9.5L7.5 8H16.5L19.5 9.5L21 13H3Z" fill="rgba(255,255,255,0.07)" stroke="rgba(255,255,255,0.78)" stroke-width=".95" stroke-linejoin="round"/><path d="M8.5 8L10 10.5H14L15.5 8" stroke="rgba(255,255,255,0.3)" stroke-width=".65"/><circle cx="7" cy="13" r="1.65" fill="#0a0d0b" stroke="rgba(255,255,255,0.6)" stroke-width=".75"/><circle cx="17" cy="13" r="1.65" fill="#0a0d0b" stroke="rgba(255,255,255,0.6)" stroke-width=".75"/><path d="M1 11C5.5 4 15 3 22 8" stroke="#5DC44A" stroke-width="1.6" stroke-linecap="round"/><line x1="7" y1="22" x2="14" y2="15" stroke="#5DC44A" stroke-width="2.2" stroke-linecap="round"/><path d="M13 13C11.5 10.5 13 7.5 16 7.5C18.5 7.5 19.5 10 18 12L16.5 10.5L15 12L16.5 13.5C14 14.5 13 14.5 13 13Z" fill="#5DC44A"/></svg>
+            </div>
+            <div class="brand-text">
+              <div class="brand-title" style="color:var(--text-inverse);">MOTO<span>RA</span></div>
+              <div class="brand-subtitle brand-tagline">DRIVE <span class="tagline-dot">&#8226;</span> MAINTAIN <span class="tagline-dot">&#8226;</span> STAY AHEAD</div>
+            </div>
+          </a>
+          <p class="footer-brand-desc">
+            Independent automotive service &amp; precision diagnostics center. Providing transparent mechanical care,
+            OEM parts, and digital vehicle health monitoring.
+          </p>
+          <div class="footer-badges">
+            <span class="footer-badge-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              </svg>
+              ASE Master
+            </span>
+            <span class="footer-badge-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10" />
+                <path d="M12 6v6l4 2" />
+              </svg>
+              Bosch Certified
+            </span>
+          </div>
+        </div>
+
+        <!-- Col 2: Navigation -->
+        <div>
+          <h4 class="footer-col-title">Quick Links</h4>
+          <div class="footer-links">
+            <a href="index.html" class="footer-link">Home</a>
+            <a href="home-2.html" class="footer-link">Home 2 (Alternate)</a>
+            <a href="about.html" class="footer-link">About Workshop</a>
+            <a href="services.html" class="footer-link">All Services</a>
+            <a href="blog.html" class="footer-link">Car Care Blog</a>
+            <a href="contact.html" class="footer-link">Contact &amp; Hours</a>
+            <a href="dashboard.html" class="footer-link">Customer Dashboard</a>
+          </div>
+        </div>
+
+        <!-- Col 3: Services -->
+        <div>
+          <h4 class="footer-col-title">Core Services</h4>
+          <div class="footer-links">
+            <a href="services.html" class="footer-link">Synthetic Oil Change</a>
+            <a href="services.html" class="footer-link">Brake Pad &amp; Rotors</a>
+            <a href="services.html" class="footer-link">AC Recharge &amp; Sanitize</a>
+            <a href="services.html" class="footer-link">Computer Diagnostics</a>
+            <a href="services.html" class="footer-link">Wheel Alignment</a>
+            <a href="services.html" class="footer-link">50-Point Inspection</a>
+          </div>
+        </div>
+
+        <!-- Col 4: Contact -->
+        <div>
+          <h4 class="footer-col-title">Workshop Info</h4>
+          <div class="footer-contact-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+              <circle cx="12" cy="10" r="3" />
+            </svg>
+            <div>742 Motorway Way<br>Auto District, CA 90210</div>
+          </div>
+          <div class="footer-contact-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path
+                d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+            </svg>
+            <div>(800) 555-MOTORA<br>help@motoracare.com</div>
+          </div>
+        </div>
+
+        <!-- Col 5: Newsletter -->
+        <div>
+          <h4 class="footer-col-title">Service Reminders</h4>
+          <p class="footer-newsletter-text">Subscribe for seasonal vehicle maintenance reminders, tyre care guides, and
+            exclusive service specials.</p>
+          <form class="footer-form">
+            <input type="email" class="footer-input" placeholder="Your email address" required>
+            <button type="submit" class="btn btn-primary btn-sm">Join</button>
+          </form>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <div>&copy; 2026 Motora Precision Automotive Service. All rights reserved.</div>
+        <div class="footer-bottom-links">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+          <a href="#">Warranty Terms</a>
+          <a href="dashboard.html">Client Portal</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal -->
+  <div class="modal-overlay" id="appointmentModal">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 class="modal-title">Book Service Appointment</h3>
+        <button class="modal-close-btn" data-close-modal>&times;</button>
+      </div>
+      <form id="globalAppointmentForm">
+        <div class="modal-body">
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="modalName">Full Name <span class="req">*</span></label>
+              <input type="text" id="modalName" class="form-control" placeholder="e.g. David Miller" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="modalPhone">Phone Number <span class="req">*</span></label>
+              <input type="tel" id="modalPhone" class="form-control" placeholder="e.g. (555) 234-5678" required>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="modalCar">Vehicle Make & Year <span class="req">*</span></label>
+              <input type="text" id="modalCar" class="form-control" placeholder="e.g. 2022 BMW 330i" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="modalServiceSelect">Service Required <span class="req">*</span></label>
+              <select id="modalServiceSelect" class="form-control">
+                <option value="Computerized Engine Diagnostics">Computerized Engine Diagnostics ($95+)</option>
+                <option value="Brake System Overhaul">Brake System Overhaul ($149+)</option>
+                <option value="Full Synthetic Oil Change">Full Synthetic Oil Change ($89+)</option>
+                <option value="AC Service & Recharge">AC Service & Recharge ($119+)</option>
+                <option value="Tyre Rotation & Wheel Balancing">Tyre Rotation & Balancing ($59+)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="modalDate">Preferred Date <span class="req">*</span></label>
+              <input type="date" id="modalDate" class="form-control" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="modalTime">Preferred Time Slot</label>
+              <select id="modalTime" class="form-control">
+                <option value="08:30 AM">08:30 AM (Early Drop-off)</option>
+                <option value="10:00 AM">10:00 AM (Morning Bay)</option>
+                <option value="01:30 PM">01:30 PM (Afternoon Express)</option>
+                <option value="04:00 PM">04:00 PM (Late Slot)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" data-close-modal>Cancel</button>
+          <button type="submit" class="btn btn-primary">Confirm Booking</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Full Article Reader Modal -->
+  <div class="modal-overlay" id="articleReaderModal">
+    <div class="modal-dialog article-modal-dialog">
+      <div style="position:relative;">
+        <img id="articleModalCover" src="" alt="Article Cover" class="article-modal-cover">
+        <button class="modal-close-btn" data-close-article-modal style="position:absolute; top:1.25rem; right:1.25rem; background:rgba(0,0,0,0.65); color:#fff; border-radius:50%; width:38px; height:38px; display:flex; align-items:center; justify-content:center; border:1px solid rgba(255,255,255,0.2); font-size:1.5rem; cursor:pointer;">&times;</button>
+      </div>
+
+      <div class="article-modal-header">
+        <div class="blog-meta" style="margin-bottom:0.85rem; display:flex; flex-direction:column; align-items:flex-start; gap:0.4rem;">
+          <div style="display:flex; align-items:center; flex-wrap:wrap; gap:0.4rem 0.6rem;">
+            <span class="blog-category-tag" id="articleModalCategory" style="position:static; margin-right:0;">Category</span>
+            <span class="blog-meta-item" id="articleModalReadTime">5 Min Read</span>
+            <span class="blog-meta-item">&bull;</span>
+            <span class="blog-meta-item" id="articleModalDate">Date</span>
+          </div>
+          <div style="width:100%;">
+            <span class="blog-meta-item wrap-author" id="articleModalAuthor" style="color:var(--primary-olive); font-weight:700; font-size:0.85rem; display:inline-block;">Author</span>
+          </div>
+        </div>
+
+        <h2 id="articleModalTitle" style="font-family:'Outfit',sans-serif; font-size:clamp(1.5rem, 3vw, 2.1rem); font-weight:800; line-height:1.25; color:var(--text-primary); margin:0;">
+          Article Title
+        </h2>
+      </div>
+
+      <div class="article-modal-body">
+        <div class="article-takeaway-box">
+          <div class="article-takeaway-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="width:18px;height:18px;"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            Master Technician Key Takeaway
+          </div>
+          <div id="articleModalTakeaway" style="font-size:0.95rem; color:var(--text-primary); line-height:1.6;">
+            Takeaway content...
+          </div>
+        </div>
+
+        <div id="articleModalContent">
+          <!-- Populated by JS -->
+        </div>
+
+        <div class="article-cta-box">
+          <div>
+            <div style="font-size:1.15rem; font-weight:800; font-family:'Outfit',sans-serif; margin-bottom:0.25rem;">Experiencing this symptom on your car?</div>
+            <div style="font-size:0.85rem; color:var(--text-dark-muted);">Book an OBD scan &amp; multi-point safety audit with our certified master mechanics.</div>
+          </div>
+          <div style="display:flex; gap:0.75rem; flex-wrap:wrap;">
+            <button class="btn btn-secondary" id="articleModalBookBtn">Schedule Inspection</button>
+            <button class="btn btn-outline-white" data-close-article-modal>Close Article</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+  <script src="js/blog.js"></script>
+</body>
+</html>

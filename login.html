@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login &amp; Sign Up | Motora Customer Portal</title>
+  <meta name="description" content="Access your Motora vehicle management portal or create a new account to track real-time servicing, diagnostics, and appointments.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <style>
+    .auth-page-wrap {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2.5rem 1rem;
+      background: radial-gradient(circle at 10% 20%, var(--primary-olive-subtle) 0%, transparent 40%),
+                  radial-gradient(circle at 90% 80%, rgba(74, 107, 61, 0.08) 0%, transparent 40%),
+                  var(--bg-light);
+      position: relative;
+    }
+    .auth-utility-bar {
+      position: fixed;
+      top: 1rem;
+      right: 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      z-index: 100;
+    }
+    .auth-container {
+      max-width: 1040px;
+      width: 100%;
+      background: var(--bg-white);
+      border-radius: var(--radius-xl);
+      border: 1px solid var(--border-light);
+      box-shadow: var(--shadow-xl);
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1.05fr 1.25fr;
+    }
+    .auth-sidebar {
+      background: linear-gradient(145deg, #111512 0%, #1A221C 100%);
+      color: #FFFFFF;
+      padding: 3rem 2.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+    .auth-sidebar::before {
+      content: '';
+      position: absolute;
+      top: -50px;
+      right: -50px;
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(94, 133, 78, 0.25) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .auth-badge-strip {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+      margin: 2rem 0;
+    }
+    .auth-benefit-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .auth-benefit-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-sm);
+      background: rgba(94, 133, 78, 0.2);
+      border: 1px solid rgba(94, 133, 78, 0.4);
+      color: #A9D49B;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .auth-main-card {
+      padding: 3rem 2.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .auth-tabs {
+      display: flex;
+      background: var(--bg-light);
+      padding: 4px;
+      border-radius: var(--radius-md);
+      margin-bottom: 2rem;
+      border: 1px solid var(--border-light);
+    }
+    .auth-tab-btn {
+      flex: 1;
+      padding: 0.75rem;
+      border: none;
+      background: transparent;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: all var(--transition-fast);
+    }
+    .auth-tab-btn.active {
+      background: var(--bg-white);
+      color: var(--text-primary);
+      box-shadow: var(--shadow-sm);
+    }
+    .auth-form-panel {
+      display: none;
+    }
+    .auth-form-panel.active {
+      display: block;
+      animation: fadeIn 0.3s ease;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .password-toggle-btn {
+      position: absolute;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px;
+      border-radius: var(--radius-xs);
+      transition: all var(--transition-fast);
+      z-index: 5;
+    }
+    .password-toggle-btn:hover {
+      color: var(--primary-olive);
+    }
+    .password-toggle-btn svg {
+      width: 20px;
+      height: 20px;
+      display: block;
+      pointer-events: none;
+    }
+    [dir="rtl"] .password-toggle-btn {
+      right: auto;
+      left: 14px;
+    }
+    [data-theme="dark"] .password-toggle-btn {
+      color: #85998A;
+    }
+    [data-theme="dark"] .password-toggle-btn:hover {
+      color: #B4E8A2;
+    }
+
+    .auth-mobile-brand {
+      display: none;
+      justify-content: center;
+      margin-bottom: 1.5rem;
+    }
+
+    @media (max-width: 900px) {
+      .auth-container {
+        grid-template-columns: 1fr;
+        max-width: 520px;
+      }
+      .auth-sidebar {
+        display: none;
+      }
+      .auth-mobile-brand {
+        display: flex;
+      }
+      .auth-main-card {
+        padding: 2.25rem 1.75rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .auth-page-wrap {
+        padding: 1.5rem 0.875rem;
+      }
+      .auth-container {
+        border-radius: var(--radius-lg);
+      }
+      .auth-main-card {
+        padding: 1.75rem 1.15rem;
+      }
+      .auth-tabs {
+        margin-bottom: 1.5rem;
+      }
+      .auth-tab-btn {
+        padding: 0.65rem 0.5rem;
+        font-size: 0.875rem;
+      }
+    }
+
+    @media (max-width: 360px) {
+      .auth-page-wrap {
+        padding: 1rem 0.5rem;
+      }
+      .auth-main-card {
+        padding: 1.5rem 0.875rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating Utility Controls (Theme / RTL) -->
+  <div class="auth-utility-bar">
+    <button class="nav-util-btn rtl-toggle-btn" aria-label="Toggle Text Direction" title="Switch to Right-to-Left layout">RTL</button>
+    <button class="nav-util-btn theme-toggle-btn" aria-label="Toggle Theme" title="Toggle Dark/Light Theme">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    </button>
+  </div>
+
+  <!-- Main Content: Login & Sign Up Split View -->
+  <main class="auth-page-wrap">
+    <div class="auth-container">
+      
+      <!-- Left Sidebar Brand Info -->
+      <div class="auth-sidebar">
+        <div>
+          <!-- MOTORA Brand Logo (top of container) -->
+          <a href="index.html" class="brand-logo" style="display:inline-flex; align-items:center; gap:0.65rem; text-decoration:none; margin-bottom:2rem;">
+            <div class="logo-icon-box" style="width:44px; height:44px; background:#111512; border-radius:11px; border:1px solid rgba(120,177,99,0.35); display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M3 13L4.5 9.5L7.5 8H16.5L19.5 9.5L21 13H3Z" fill="rgba(255,255,255,0.07)" stroke="rgba(255,255,255,0.78)" stroke-width=".95" stroke-linejoin="round"/><path d="M8.5 8L10 10.5H14L15.5 8" stroke="rgba(255,255,255,0.3)" stroke-width=".65"/><circle cx="7" cy="13" r="1.65" fill="#0a0d0b" stroke="rgba(255,255,255,0.6)" stroke-width=".75"/><circle cx="17" cy="13" r="1.65" fill="#0a0d0b" stroke="rgba(255,255,255,0.6)" stroke-width=".75"/><path d="M1 11C5.5 4 15 3 22 8" stroke="#5DC44A" stroke-width="1.6" stroke-linecap="round"/><line x1="7" y1="22" x2="14" y2="15" stroke="#5DC44A" stroke-width="2.2" stroke-linecap="round"/><path d="M13 13C11.5 10.5 13 7.5 16 7.5C18.5 7.5 19.5 10 18 12L16.5 10.5L15 12L16.5 13.5C14 14.5 13 14.5 13 13Z" fill="#5DC44A"/></svg>
+            </div>
+            <div class="brand-text">
+              <div class="brand-title" style="color:#FFFFFF; font-size:1.25rem;">MOTO<span style="color:#78B163;">RA</span></div>
+              <div class="brand-subtitle brand-tagline" style="color:var(--text-dark-muted);">DRIVE <span class="tagline-dot">&#8226;</span> MAINTAIN <span class="tagline-dot">&#8226;</span> STAY AHEAD</div>
+            </div>
+          </a>
+          <div style="display:inline-flex; align-items:center; gap:0.5rem; background:rgba(255,255,255,0.08); padding:0.4rem 0.85rem; border-radius:var(--radius-full); font-size:0.8rem; font-weight:700; color:#A9D49B; margin-bottom:1.5rem;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="width:14px;height:14px;"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            MOTORA Secure Portal
+          </div>
+          <h2 style="font-size:1.85rem; font-weight:800; color:#FFFFFF; margin-bottom:0.75rem; line-height:1.25;">
+            Manage Your Vehicle with Digital Precision
+          </h2>
+          <p style="color:var(--text-dark-muted); font-size:0.9rem; line-height:1.6;">
+            Log in to view live repair stage tracking, download digital multi-point health audits, inspect technician notes, and book bay time.
+          </p>
+
+          <div class="auth-badge-strip">
+            <div class="auth-benefit-item">
+              <div class="auth-benefit-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/></svg>
+              </div>
+              <div>
+                <div style="font-weight:700; font-size:0.95rem; color:#FFFFFF;">Live Bay Status Tracker</div>
+                <div style="font-size:0.8rem; color:var(--text-dark-muted);">Follow your vehicle through teardown, repair &amp; road test.</div>
+              </div>
+            </div>
+
+            <div class="auth-benefit-item">
+              <div class="auth-benefit-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+              </div>
+              <div>
+                <div style="font-weight:700; font-size:0.95rem; color:#FFFFFF;">Full Service &amp; Invoice History</div>
+                <div style="font-size:0.8rem; color:var(--text-dark-muted);">Permanent lifetime log with OEM parts warranty codes.</div>
+              </div>
+            </div>
+
+            <div class="auth-benefit-item">
+              <div class="auth-benefit-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              </div>
+              <div>
+                <div style="font-weight:700; font-size:0.95rem; color:#FFFFFF;">Automated Maintenance Alerts</div>
+                <div style="font-size:0.8rem; color:var(--text-dark-muted);">Predictive alerts for brakes, fluids, filters and timing belts.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div style="font-size:0.8rem; color:var(--text-dark-muted); border-top:1px solid rgba(255,255,255,0.1); padding-top:1.25rem;">
+          Need assistance? Call our direct concierge at <strong>(800) 555-MOTORA</strong>
+        </div>
+      </div>
+
+      <div class="auth-main-card">
+        <!-- Clear Brand Header for Mobile View -->
+        <div class="auth-mobile-brand">
+          <a href="index.html" class="brand-logo" title="Back to Motora Homepage" style="display:inline-flex; align-items:center; gap:0.65rem; text-decoration:none;">
+            <div class="logo-icon-box" style="width:42px; height:42px; background:#111512; border-radius:10px; border:1px solid rgba(120,177,99,0.35); display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+              <svg viewBox="0 0 24 24" fill="none" style="width:24px; height:24px;"><path d="M3 13L4.5 9.5L7.5 8H16.5L19.5 9.5L21 13H3Z" fill="rgba(255,255,255,0.07)" stroke="rgba(255,255,255,0.78)" stroke-width=".95" stroke-linejoin="round"/><path d="M8.5 8L10 10.5H14L15.5 8" stroke="rgba(255,255,255,0.3)" stroke-width=".65"/><circle cx="7" cy="13" r="1.65" fill="#0a0d0b" stroke="rgba(255,255,255,0.6)" stroke-width=".75"/><circle cx="17" cy="13" r="1.65" fill="#0a0d0b" stroke="rgba(255,255,255,0.6)" stroke-width=".75"/><path d="M1 11C5.5 4 15 3 22 8" stroke="#5DC44A" stroke-width="1.6" stroke-linecap="round"/><line x1="7" y1="22" x2="14" y2="15" stroke="#5DC44A" stroke-width="2.2" stroke-linecap="round"/><path d="M13 13C11.5 10.5 13 7.5 16 7.5C18.5 7.5 19.5 10 18 12L16.5 10.5L15 12L16.5 13.5C14 14.5 13 14.5 13 13Z" fill="#5DC44A"/></svg>
+            </div>
+            <div class="brand-text">
+              <div class="brand-title" style="font-size:1.45rem; font-weight:800; color:var(--text-primary); letter-spacing:0.02em;">MOTO<span style="color:var(--primary-olive);">RA</span></div>
+            </div>
+          </a>
+        </div>
+
+        <div class="auth-tabs" role="tablist">
+          <button class="auth-tab-btn active" id="tabLoginBtn" role="tab" aria-selected="true" onclick="switchAuthTab('login')">Log In</button>
+          <button class="auth-tab-btn" id="tabSignupBtn" role="tab" aria-selected="false" onclick="switchAuthTab('signup')">Create Account</button>
+        </div>
+
+        <!-- Panel 1: Login Form -->
+        <div class="auth-form-panel active" id="loginPanel">
+          <div style="margin-bottom:1.5rem;">
+            <h3 style="font-size:1.4rem; font-weight:800; color:var(--text-primary); margin-bottom:0.35rem;">Welcome Back</h3>
+            <p style="font-size:0.875rem; color:var(--text-secondary); margin:0;">Enter your account credentials to access your vehicle dashboard.</p>
+          </div>
+
+          <form id="authLoginForm" onsubmit="handleLoginSubmit(event)">
+            <div class="form-group" style="margin-bottom:1rem;">
+              <label class="form-label" for="loginEmail">Email Address / Username <span class="req">*</span></label>
+              <input type="email" id="loginEmail" class="form-control" placeholder="name@example.com" autocomplete="off" required>
+            </div>
+
+            <div class="form-group" style="margin-bottom:1rem;">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.35rem;">
+                <label class="form-label" for="loginPassword" style="margin:0;">Password <span class="req">*</span></label>
+                <a href="#forgotModal" onclick="openForgotModal(event)" style="font-size:0.8rem; color:var(--primary-olive); font-weight:600;">Forgot Password?</a>
+              </div>
+              <div style="position:relative;">
+                <input type="password" id="loginPassword" class="form-control" placeholder="••••••••" autocomplete="new-password" required style="padding-right:2.75rem;">
+                <button type="button" class="password-toggle-btn" onclick="togglePasswordVisibility('loginPassword', this)" aria-label="Toggle Password Visibility" title="Show/Hide Password">
+                  <svg class="eye-open-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                  <svg class="eye-closed-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none;"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:1.5rem;">
+              <label style="display:flex; align-items:center; gap:0.5rem; font-size:0.85rem; color:var(--text-secondary); cursor:pointer;">
+                <input type="checkbox" id="rememberMe" checked style="accent-color:var(--primary-olive);">
+                Remember this device for 30 days
+              </label>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block" style="padding:0.85rem;">
+              Sign In to Vehicle Portal
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:16px;height:16px;margin-left:4px;"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+          </form>
+        </div>
+
+        <!-- Panel 2: Sign Up Form -->
+        <div class="auth-form-panel" id="signupPanel">
+          <div style="margin-bottom:1.5rem;">
+            <h3 style="font-size:1.4rem; font-weight:800; color:var(--text-primary); margin-bottom:0.35rem;">Create Client Account</h3>
+            <p style="font-size:0.875rem; color:var(--text-secondary); margin:0;">Register your vehicle to unlock online tracking and maintenance logging.</p>
+          </div>
+
+          <form id="authSignupForm" onsubmit="handleSignupSubmit(event)">
+            <div class="form-row" style="margin-bottom:1rem;">
+              <div class="form-group">
+                <label class="form-label" for="regName">Full Name <span class="req">*</span></label>
+                <input type="text" id="regName" class="form-control" placeholder="e.g. David Miller" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="regPhone">Phone Number <span class="req">*</span></label>
+                <input type="tel" id="regPhone" class="form-control" placeholder="(555) 234-5678" required>
+              </div>
+            </div>
+
+            <div class="form-group" style="margin-bottom:1rem;">
+              <label class="form-label" for="regEmail">Email Address <span class="req">*</span></label>
+              <input type="email" id="regEmail" class="form-control" placeholder="name@example.com" required>
+            </div>
+
+            <div class="form-group" style="margin-bottom:1rem;">
+              <label class="form-label" for="regVehicle">Primary Vehicle Make, Model &amp; Year <span class="req">*</span></label>
+              <input type="text" id="regVehicle" class="form-control" placeholder="e.g. 2022 BMW 330i M-Sport" required>
+            </div>
+
+            <div class="form-row" style="margin-bottom:1.25rem;">
+              <div class="form-group">
+                <label class="form-label" for="regPass">Create Password <span class="req">*</span></label>
+                <div style="position:relative;">
+                  <input type="password" id="regPass" class="form-control" placeholder="At least 8 characters" required minlength="6" style="padding-right:2.75rem;">
+                  <button type="button" class="password-toggle-btn" onclick="togglePasswordVisibility('regPass', this)" aria-label="Toggle Password Visibility" title="Show/Hide Password">
+                    <svg class="eye-open-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                    <svg class="eye-closed-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none;"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+                  </button>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="regPassConfirm">Confirm Password <span class="req">*</span></label>
+                <div style="position:relative;">
+                  <input type="password" id="regPassConfirm" class="form-control" placeholder="Repeat password" required minlength="6" style="padding-right:2.75rem;">
+                  <button type="button" class="password-toggle-btn" onclick="togglePasswordVisibility('regPassConfirm', this)" aria-label="Toggle Password Visibility" title="Show/Hide Password">
+                    <svg class="eye-open-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                    <svg class="eye-closed-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none;"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div style="margin-bottom:1.5rem;">
+              <label style="display:flex; align-items:flex-start; gap:0.5rem; font-size:0.8rem; color:var(--text-secondary); cursor:pointer; line-height:1.4;">
+                <input type="checkbox" required style="accent-color:var(--primary-olive); margin-top:2px;">
+                <span>I agree to the <a href="#" style="color:var(--primary-olive); text-decoration:underline;">Terms of Service</a> &amp; consent to receiving digital vehicle health audit alerts.</span>
+              </label>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block" style="padding:0.85rem;">
+              Create Client Account
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:16px;height:16px;margin-left:4px;"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Forgot Password Modal -->
+  <div class="modal-overlay" id="forgotModal">
+    <div class="modal-dialog" style="max-width:440px;">
+      <div class="modal-header">
+        <h3 class="modal-title">Reset Your Password</h3>
+        <button class="modal-close-btn" onclick="closeForgotModal()">&times;</button>
+      </div>
+      <form onsubmit="handleForgotSubmit(event)">
+        <div class="modal-body">
+          <p style="font-size:0.875rem; color:var(--text-secondary); margin-bottom:1.25rem;">
+            Enter the registered email associated with your vehicle profile. We'll send a secure password reset verification link.
+          </p>
+          <div class="form-group">
+            <label class="form-label" for="forgotEmail">Email Address <span class="req">*</span></label>
+            <input type="email" id="forgotEmail" class="form-control" placeholder="david.miller@apexclient.com" required>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="closeForgotModal()">Cancel</button>
+          <button type="submit" class="btn btn-primary">Send Reset Link</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Appointment Modal -->
+  <div class="modal-overlay" id="appointmentModal">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 class="modal-title">Book Service Appointment</h3>
+        <button class="modal-close-btn" data-close-modal>&times;</button>
+      </div>
+      <form id="globalAppointmentForm">
+        <div class="modal-body">
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="modalName">Full Name <span class="req">*</span></label>
+              <input type="text" id="modalName" class="form-control" placeholder="e.g. David Miller" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="modalPhone">Phone Number <span class="req">*</span></label>
+              <input type="tel" id="modalPhone" class="form-control" placeholder="e.g. (555) 234-5678" required>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="modalCar">Vehicle Make &amp; Year <span class="req">*</span></label>
+              <input type="text" id="modalCar" class="form-control" placeholder="e.g. 2022 BMW 330i" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="modalServiceSelect">Service Required <span class="req">*</span></label>
+              <select id="modalServiceSelect" class="form-control">
+                <option value="Computerized Engine Diagnostics">Computerized Engine Diagnostics ($95+)</option>
+                <option value="Brake System Overhaul">Brake System Overhaul ($149+)</option>
+                <option value="Full Synthetic Oil Change">Full Synthetic Oil Change ($89+)</option>
+                <option value="AC Service &amp; Recharge">AC Service &amp; Recharge ($119+)</option>
+                <option value="Tyre Rotation &amp; Wheel Balancing">Tyre Rotation &amp; Balancing ($59+)</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="modalDate">Preferred Date <span class="req">*</span></label>
+              <input type="date" id="modalDate" class="form-control" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="modalTime">Preferred Time Slot</label>
+              <select id="modalTime" class="form-control">
+                <option value="08:30 AM">08:30 AM (Early Drop-off)</option>
+                <option value="10:00 AM">10:00 AM (Morning Bay)</option>
+                <option value="01:30 PM">01:30 PM (Afternoon Express)</option>
+                <option value="04:00 PM">04:00 PM (Late Slot)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" data-close-modal>Cancel</button>
+          <button type="submit" class="btn btn-primary">Confirm Booking</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+  <script>
+    function switchAuthTab(tab) {
+      const loginBtn = document.getElementById('tabLoginBtn');
+      const signupBtn = document.getElementById('tabSignupBtn');
+      const loginPanel = document.getElementById('loginPanel');
+      const signupPanel = document.getElementById('signupPanel');
+
+      if (tab === 'login') {
+        loginBtn.classList.add('active');
+        loginBtn.setAttribute('aria-selected', 'true');
+        signupBtn.classList.remove('active');
+        signupBtn.setAttribute('aria-selected', 'false');
+        loginPanel.classList.add('active');
+        signupPanel.classList.remove('active');
+      } else {
+        signupBtn.classList.add('active');
+        signupBtn.setAttribute('aria-selected', 'true');
+        loginBtn.classList.remove('active');
+        loginBtn.setAttribute('aria-selected', 'false');
+        signupPanel.classList.add('active');
+        loginPanel.classList.remove('active');
+      }
+    }
+
+    function togglePasswordVisibility(id, btn) {
+      const input = document.getElementById(id);
+      if (!input) return;
+      const isPassword = input.type === 'password';
+      input.type = isPassword ? 'text' : 'password';
+
+      if (btn) {
+        const eyeOpen = btn.querySelector('.eye-open-icon');
+        const eyeClosed = btn.querySelector('.eye-closed-icon');
+        if (eyeOpen && eyeClosed) {
+          eyeOpen.style.display = isPassword ? 'none' : 'block';
+          eyeClosed.style.display = isPassword ? 'block' : 'none';
+        }
+      }
+    }
+
+    function quickFillAuth(role) {
+      const emailInput = document.getElementById('loginEmail');
+      const passInput = document.getElementById('loginPassword');
+
+      if (role === 'customer') {
+        emailInput.value = 'david.miller@apexclient.com';
+        passInput.value = 'ApexPass2026!';
+        showToast('👤 Customer credentials loaded. Signing in...');
+        setTimeout(() => {
+          localStorage.setItem('apex_user', JSON.stringify({
+            name: 'David Miller',
+            email: 'david.miller@apexclient.com',
+            role: 'customer',
+            car: '2022 BMW 330i M-Sport'
+          }));
+          window.location.href = 'dashboard.html';
+        }, 800);
+      } else if (role === 'admin') {
+        emailInput.value = 'admin@apexgarage.com';
+        passInput.value = 'ApexMaster99!';
+        showToast('🛡️ Workshop Admin credentials loaded. Signing in...');
+        setTimeout(() => {
+          localStorage.setItem('apex_user', JSON.stringify({
+            name: 'Marcus Vance (Service Director)',
+            email: 'admin@apexgarage.com',
+            role: 'admin',
+            bayCount: 8
+          }));
+          window.location.href = 'admin-dashboard.html';
+        }, 800);
+      }
+    }
+
+    function handleLoginSubmit(e) {
+      e.preventDefault();
+      const email = document.getElementById('loginEmail').value.trim();
+      
+      if (email.toLowerCase().includes('admin')) {
+        localStorage.setItem('apex_user', JSON.stringify({
+          name: 'Marcus Vance (Admin)',
+          email: email,
+          role: 'admin'
+        }));
+        showToast('✅ Administrator logged in successfully!');
+        setTimeout(() => window.location.href = 'admin-dashboard.html', 700);
+      } else {
+        localStorage.setItem('apex_user', JSON.stringify({
+          name: 'David Miller',
+          email: email,
+          role: 'customer',
+          car: '2022 BMW 330i M-Sport'
+        }));
+        showToast('✅ Welcome back! Redirecting to vehicle hub...');
+        setTimeout(() => window.location.href = 'dashboard.html', 700);
+      }
+    }
+
+    function handleSignupSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('regName').value.trim();
+      const email = document.getElementById('regEmail').value.trim();
+      const car = document.getElementById('regVehicle').value.trim();
+
+      localStorage.setItem('apex_user', JSON.stringify({
+        name: name,
+        email: email,
+        car: car,
+        role: 'customer'
+      }));
+
+      showToast(`🎉 Account created for ${name}! Redirecting to dashboard...`);
+      setTimeout(() => window.location.href = 'dashboard.html', 800);
+    }
+
+    function openForgotModal(e) {
+      if (e) e.preventDefault();
+      document.getElementById('forgotModal').classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeForgotModal() {
+      document.getElementById('forgotModal').classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+    function handleForgotSubmit(e) {
+      e.preventDefault();
+      const email = document.getElementById('forgotEmail').value.trim();
+      closeForgotModal();
+      showToast(`📧 Reset link dispatched to ${email}!`);
+    }
+  </script>
+</body>
+</html>

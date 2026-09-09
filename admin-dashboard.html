@@ -1,0 +1,1220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Workshop Portal | Motora</title>
+  <meta name="description" content="Motora Master Workshop Administration Dashboard. Real-time bay tracking, technician scheduling, customer fleet management, and work orders.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <style>
+    .admin-hero-banner {
+      background: linear-gradient(135deg, #101511 0%, #172218 50%, #0E1310 100%);
+      color: #FFFFFF;
+      padding: 2.5rem 0 2rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      position: relative;
+    }
+    .admin-stat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1.25rem;
+      margin-top: 1.5rem;
+    }
+    .admin-stat-card {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: var(--radius-lg);
+      padding: 1.35rem;
+      backdrop-filter: blur(8px);
+      transition: all var(--transition-fast);
+    }
+    .admin-stat-card:hover {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(94, 133, 78, 0.5);
+      transform: translateY(-2px);
+    }
+    .admin-stat-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.75rem;
+    }
+    .admin-stat-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: var(--radius-sm);
+      background: rgba(94, 133, 78, 0.2);
+      color: #A9D49B;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .admin-stat-icon.warning {
+      background: rgba(181, 132, 40, 0.2);
+      color: #E2B158;
+    }
+    .admin-stat-val {
+      font-family: 'Outfit', sans-serif;
+      font-size: 2rem;
+      font-weight: 800;
+      line-height: 1;
+      color: #FFFFFF;
+    }
+    .admin-stat-label {
+      font-size: 0.825rem;
+      color: var(--text-dark-muted);
+      margin-top: 0.25rem;
+    }
+    .admin-bay-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.25rem;
+    }
+    .bay-card {
+      background: var(--bg-white);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 1.35rem;
+      transition: all var(--transition-fast);
+      position: relative;
+    }
+    .bay-card:hover {
+      border-color: var(--primary-olive-border);
+      box-shadow: var(--shadow-md);
+    }
+    .bay-card.occupied {
+      border-top: 4px solid var(--primary-olive);
+    }
+    .bay-card.standby {
+      border-top: 4px solid var(--status-pending);
+      background: var(--bg-light);
+    }
+    .bay-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.25rem 0.6rem;
+      border-radius: var(--radius-full);
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+    .bay-badge.active {
+      background: rgba(45, 106, 79, 0.15);
+      color: var(--status-confirmed);
+    }
+    .bay-badge.idle {
+      background: rgba(181, 132, 40, 0.15);
+      color: var(--status-pending);
+    }
+    .admin-table-wrap {
+      background: var(--bg-white);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      overflow-x: auto;
+      box-shadow: var(--shadow-sm);
+    }
+    .admin-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+    }
+    .admin-table th {
+      background: var(--bg-light);
+      padding: 1rem 1.25rem;
+      text-align: left;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 700;
+      color: var(--text-primary);
+      border-bottom: 1px solid var(--border-light);
+      white-space: nowrap;
+    }
+    [dir="rtl"] .admin-table th {
+      text-align: right;
+    }
+    .admin-table td {
+      padding: 1rem 1.25rem;
+      border-bottom: 1px solid var(--border-light);
+      color: var(--text-secondary);
+      vertical-align: middle;
+    }
+    .admin-table tr:hover td {
+      background: var(--primary-olive-subtle);
+    }
+    .admin-tab-nav {
+      display: flex;
+      gap: 0.5rem;
+      border-bottom: 1px solid var(--border-light);
+      margin-bottom: 2rem;
+      overflow-x: auto;
+      padding-bottom: 0.25rem;
+    }
+    .admin-nav-item {
+      padding: 0.75rem 1.25rem;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      border: none;
+      background: transparent;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all var(--transition-fast);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .admin-nav-item:hover {
+      color: var(--primary-olive);
+      background: var(--primary-olive-subtle);
+    }
+    .admin-nav-item.active {
+      background: var(--primary-olive);
+      color: #FFFFFF;
+    }
+    .admin-section-view {
+      display: none;
+    }
+    .admin-section-view.active {
+      display: block;
+      animation: fadeIn 0.25s ease;
+    }
+    /* Admin Hamburger Button */
+    .admin-mobile-toggle {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 5px;
+      width: 38px;
+      height: 38px;
+      padding: 7px;
+      border: 1px solid var(--border-light);
+      background: var(--bg-white);
+      border-radius: var(--radius-xs);
+      cursor: pointer;
+      transition: all var(--transition-fast);
+      z-index: 105;
+      flex-shrink: 0;
+    }
+    .admin-mobile-toggle span {
+      display: block;
+      width: 20px;
+      height: 2px;
+      background: var(--text-primary);
+      border-radius: 2px;
+      transition: all var(--transition-fast);
+    }
+    .admin-mobile-toggle:hover {
+      border-color: var(--primary-olive);
+      background: var(--primary-olive-subtle);
+    }
+    .admin-mobile-toggle.active span:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+    .admin-mobile-toggle.active span:nth-child(2) {
+      opacity: 0;
+    }
+    .admin-mobile-toggle.active span:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+
+    [data-theme="dark"] .admin-mobile-toggle {
+      background: #18201A;
+      border-color: rgba(255, 255, 255, 0.12);
+    }
+    [data-theme="dark"] .admin-mobile-toggle span {
+      background: #E8EFE9;
+    }
+
+    /* Admin Drawer & Backdrop Overlay */
+    .admin-drawer-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.75);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      z-index: 290;
+      opacity: 0;
+      visibility: hidden;
+      transition: all var(--transition-normal);
+    }
+    .admin-drawer-overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .admin-mobile-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: min(320px, 86vw);
+      height: 100vh;
+      height: 100dvh;
+      background: var(--bg-white);
+      border-left: 1px solid var(--border-light);
+      z-index: 300;
+      display: flex;
+      flex-direction: column;
+      transform: translateX(100%);
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: -10px 0 30px rgba(0, 0, 0, 0.25);
+    }
+    [dir="rtl"] .admin-mobile-drawer {
+      right: auto;
+      left: 0;
+      border-left: none;
+      border-right: 1px solid var(--border-light);
+      transform: translateX(-100%);
+      box-shadow: 10px 0 30px rgba(0, 0, 0, 0.25);
+    }
+    .admin-mobile-drawer.active {
+      transform: translateX(0);
+    }
+
+    .admin-drawer-header {
+      padding: 1.15rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border-light);
+      background: var(--bg-light);
+      flex-shrink: 0;
+    }
+    .admin-drawer-close-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: var(--radius-xs);
+      background: var(--bg-white);
+      border: 1px solid var(--border-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 1.35rem;
+      line-height: 1;
+      transition: all var(--transition-fast);
+    }
+    .admin-drawer-close-btn:hover {
+      background: var(--bg-dark);
+      color: var(--text-inverse);
+    }
+
+    .admin-drawer-user-card {
+      padding: 1rem 1.25rem;
+      background: rgba(74, 107, 61, 0.08);
+      border-bottom: 1px solid var(--border-light);
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-shrink: 0;
+    }
+    .admin-drawer-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--primary-olive);
+      color: #FFFFFF;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 800;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .admin-drawer-user-name {
+      font-weight: 800;
+      font-size: 0.9rem;
+      color: var(--text-primary);
+    }
+    .admin-drawer-user-role {
+      font-size: 0.75rem;
+      color: var(--primary-olive-dark);
+      font-weight: 600;
+    }
+
+    .admin-drawer-body {
+      padding: 1.25rem 1rem;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      flex: 1 1 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .admin-drawer-section-title {
+      font-size: 0.7rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0 0.5rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .admin-drawer-links {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .admin-drawer-link {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.75rem 0.85rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-primary);
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      text-align: left;
+      width: 100%;
+      transition: all var(--transition-fast);
+    }
+    [dir="rtl"] .admin-drawer-link {
+      text-align: right;
+    }
+    .admin-drawer-link:hover {
+      background: var(--primary-olive-subtle);
+      color: var(--primary-olive-dark);
+    }
+    .admin-drawer-link.active {
+      background: var(--primary-olive);
+      color: #FFFFFF;
+    }
+    .admin-drawer-link.active .admin-drawer-link-icon {
+      color: #FFFFFF;
+    }
+    .admin-drawer-link.active .admin-drawer-badge {
+      background: rgba(255, 255, 255, 0.25);
+      color: #FFFFFF;
+    }
+
+    .admin-drawer-link-icon {
+      width: 20px;
+      height: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary-olive);
+      flex-shrink: 0;
+    }
+    .admin-drawer-link-icon svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .admin-drawer-badge {
+      margin-left: auto;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 0.2rem 0.5rem;
+      border-radius: var(--radius-full);
+      background: rgba(74, 107, 61, 0.15);
+      color: var(--primary-olive-dark);
+    }
+    [dir="rtl"] .admin-drawer-badge {
+      margin-left: unset;
+      margin-right: auto;
+    }
+    .admin-drawer-badge.warn {
+      background: rgba(226, 177, 88, 0.2);
+      color: #B58428;
+    }
+
+    .admin-drawer-footer {
+      padding: 1rem 1.25rem;
+      border-top: 1px solid var(--border-light);
+      background: var(--bg-light);
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 900px) {
+      .admin-mobile-toggle {
+        display: flex;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .admin-hero-banner {
+        padding: 1.5rem 0 1.25rem;
+      }
+      .admin-stat-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 0.75rem;
+      }
+      .admin-stat-card {
+        padding: 1rem;
+      }
+      .admin-stat-val {
+        font-size: 1.5rem;
+      }
+      .admin-tab-nav {
+        margin-bottom: 1.25rem;
+        gap: 0.25rem;
+      }
+      .admin-nav-item {
+        padding: 0.6rem 0.85rem;
+        font-size: 0.85rem;
+      }
+    }
+    @media (max-width: 480px) {
+      .admin-stat-grid {
+        grid-template-columns: 1fr;
+      }
+      .admin-signout-btn {
+        display: none !important;
+      }
+      .brand-logo .brand-subtitle {
+        display: none;
+      }
+      .brand-logo .brand-title {
+        font-size: 1.15rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="dash-app-layout">
+    <!-- Backdrop for mobile -->
+    <div class="dash-sidebar-overlay" id="adminSidebarOverlay" onclick="closeAdminSidebar()"></div>
+
+    <!-- =========================================================================
+         FIXED PROFESSIONAL ADMIN SIDEBAR NAVIGATION
+         ========================================================================= -->
+    <aside class="dash-sidebar" id="adminSidebar">
+      <div class="dash-sidebar-inner">
+        <!-- Sidebar Brand Header -->
+        <div class="dash-sidebar-header">
+          <a href="index.html" class="dash-sidebar-logo" title="Back to Motora Homepage">
+            <div class="dash-logo-icon">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M3 13L4.5 9.5L7.5 8H16.5L19.5 9.5L21 13H3Z" fill="rgba(255,255,255,0.07)" stroke="rgba(255,255,255,0.78)" stroke-width=".95" stroke-linejoin="round"/><path d="M8.5 8L10 10.5H14L15.5 8" stroke="rgba(255,255,255,0.3)" stroke-width=".65"/><circle cx="7" cy="13" r="1.65" fill="#0a0d0b" stroke="rgba(255,255,255,0.6)" stroke-width=".75"/><circle cx="17" cy="13" r="1.65" fill="#0a0d0b" stroke="rgba(255,255,255,0.6)" stroke-width=".75"/><path d="M1 11C5.5 4 15 3 22 8" stroke="#5DC44A" stroke-width="1.6" stroke-linecap="round"/><line x1="7" y1="22" x2="14" y2="15" stroke="#5DC44A" stroke-width="2.2" stroke-linecap="round"/><path d="M13 13C11.5 10.5 13 7.5 16 7.5C18.5 7.5 19.5 10 18 12L16.5 10.5L15 12L16.5 13.5C14 14.5 13 14.5 13 13Z" fill="#5DC44A"/></svg>
+            </div>
+            <div class="dash-logo-text">
+              <div class="dash-logo-title">MOTO<span>RA</span></div>
+              <div class="dash-portal-tag">Admin Terminal</div>
+            </div>
+          </a>
+          <button class="dash-sidebar-close-btn" id="adminSidebarCloseBtn" onclick="closeAdminSidebar()" aria-label="Close sidebar">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:20px;height:20px;"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+
+        <!-- Admin Director Profile Card -->
+        <div class="dash-sidebar-user">
+          <div class="dash-sidebar-avatar" style="background:#2D6A4F; color:#FFFFFF;">MV</div>
+          <div class="dash-sidebar-user-details">
+            <div class="dash-sidebar-user-name">Marcus Vance</div>
+            <div class="dash-sidebar-user-meta">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:12px;height:12px;"><circle cx="12" cy="7" r="4"/><path d="M17 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2"/></svg>
+              Workshop Director
+            </div>
+          </div>
+        </div>
+
+        <!-- Sidebar Navigation Menu -->
+        <nav class="dash-sidebar-nav" aria-label="Admin Navigation">
+          <div class="dash-nav-group-label">Workshop Modules</div>
+          <ul class="dash-nav-list">
+            <li>
+              <button class="dash-nav-item active" data-tab="bays" onclick="switchAdminTab('bays', this)">
+                <span class="dash-nav-item-left">
+                  <span class="dash-nav-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
+                  </span>
+                  <span>Live Bay Telemetry</span>
+                </span>
+                <span class="dash-nav-badge" id="sideBadgeBays">7 / 8</span>
+              </button>
+            </li>
+            <li>
+              <button class="dash-nav-item" data-tab="appointments" onclick="switchAdminTab('appointments', this)">
+                <span class="dash-nav-item-left">
+                  <span class="dash-nav-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                  </span>
+                  <span>Appointment Dispatch</span>
+                </span>
+                <span class="dash-nav-badge" id="sideBadgeAppts">18 Today</span>
+              </button>
+            </li>
+            <li>
+              <button class="dash-nav-item" data-tab="customers" onclick="switchAdminTab('customers', this)">
+                <span class="dash-nav-item-left">
+                  <span class="dash-nav-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                  </span>
+                  <span>Customer &amp; Fleet</span>
+                </span>
+                <span class="dash-nav-badge">1,280</span>
+              </button>
+            </li>
+            <li>
+              <button class="dash-nav-item" data-tab="technicians" onclick="switchAdminTab('technicians', this)">
+                <span class="dash-nav-item-left">
+                  <span class="dash-nav-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                  </span>
+                  <span>Technicians Roster</span>
+                </span>
+                <span class="dash-nav-badge">6 Active</span>
+              </button>
+            </li>
+            <li>
+              <button class="dash-nav-item" data-tab="inventory" onclick="switchAdminTab('inventory', this)">
+                <span class="dash-nav-item-left">
+                  <span class="dash-nav-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="21 8 21 21 3 21 3 8"/><rect x="1" y="3" width="22" height="5"/><line x1="10" y1="12" x2="14" y2="12"/></svg>
+                  </span>
+                  <span>Parts &amp; OEM Stock</span>
+                </span>
+                <span class="dash-nav-badge" style="color:#B58428; background:rgba(226,177,88,0.15);">3 Low</span>
+              </button>
+            </li>
+          </ul>
+
+          <div class="dash-nav-group-label">Quick Actions</div>
+          <ul class="dash-nav-list">
+            <li>
+              <button class="dash-nav-item" onclick="refreshAdminData()">
+                <span class="dash-nav-item-left">
+                  <span class="dash-nav-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+                  </span>
+                  <span>Sync Bay Sensors</span>
+                </span>
+              </button>
+            </li>
+            <li>
+              <button class="dash-nav-item" onclick="exportDailyAuditReport()">
+                <span class="dash-nav-item-left">
+                  <span class="dash-nav-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                  </span>
+                  <span>Export Day Sheet</span>
+                </span>
+              </button>
+            </li>
+          </ul>
+
+          <div class="dash-nav-group-label">Portals</div>
+          <ul class="dash-nav-list">
+            <li>
+              <a href="dashboard.html" class="dash-nav-item">
+                <span class="dash-nav-item-left">
+                  <span class="dash-nav-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 8"/></svg>
+                  </span>
+                  <span>Customer View Portal</span>
+                </span>
+                <span style="font-size:0.75rem; color:var(--text-muted);">&rarr;</span>
+              </a>
+            </li>
+            <li>
+              <a href="index.html" class="dash-nav-item">
+                <span class="dash-nav-item-left">
+                  <span class="dash-nav-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                  </span>
+                  <span>Main Website</span>
+                </span>
+                <span style="font-size:0.75rem; color:var(--text-muted);">&rarr;</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+
+        <!-- Sidebar Footer Action Group -->
+        <div class="dash-sidebar-footer">
+          <button class="btn btn-primary dash-btn-book-sidebar" onclick="openNewBookingModal()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:16px;height:16px;"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+            <span>+ Dispatch Order</span>
+          </button>
+          <div class="dash-sidebar-footer-actions">
+            <button class="dash-btn-logout-sidebar" onclick="handleLogout(event)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:14px;height:14px;"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+              <span>Sign Out</span>
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </aside>
+
+    <!-- =========================================================================
+         MAIN APPLICATION VIEWPORT
+         ========================================================================= -->
+    <div class="dash-app-main">
+
+      <!-- Modern Sticky Dashboard Topbar -->
+      <header class="dash-topbar">
+        <div class="dash-topbar-left">
+          <button class="dash-hamburger-btn" id="adminMobileToggle" onclick="openAdminSidebar()" aria-label="Open sidebar menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <div class="dash-breadcrumbs">
+            <a href="index.html" class="dash-breadcrumb-item">Motora</a>
+            <span class="dash-breadcrumb-sep">/</span>
+            <span class="dash-breadcrumb-item">Admin Workshop</span>
+            <span class="dash-breadcrumb-sep">/</span>
+            <span class="dash-breadcrumb-current" id="adminBreadcrumbTab">Live Bay Allocations</span>
+          </div>
+        </div>
+
+        <div class="dash-topbar-right">
+          <!-- Live Telemetry Status Badge -->
+          <div class="dash-live-chip">
+            <span class="dash-live-dot"></span>
+            <span>8 Lifts Active &bull; Sensor Grid Synced</span>
+          </div>
+
+          <!-- Quick Search Filter -->
+          <div class="dash-search-box">
+            <span class="dash-search-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            </span>
+            <input type="text" id="adminGlobalSearch" placeholder="Search bays, appointments, plates..." oninput="filterAdminAppointments(this.value)">
+          </div>
+
+          <!-- Utility Toggles -->
+          <button class="nav-util-btn rtl-toggle-btn" aria-label="Toggle Text Direction" title="Switch to Right-to-Left layout">RTL</button>
+          <button class="nav-util-btn theme-toggle-btn" aria-label="Toggle Theme" title="Toggle Dark/Light Theme">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </button>
+
+          <!-- Topbar Sync Action -->
+          <button class="btn btn-sm btn-outline-olive" onclick="refreshAdminData()" style="font-size:0.8rem; padding:0.45rem 0.85rem; display:inline-flex; align-items:center; gap:0.35rem;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:13px;height:13px;"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+            <span>Sync</span>
+          </button>
+
+          <!-- User Profile Chip -->
+          <div class="dash-topbar-profile" onclick="handleLogout(event)" title="Admin Director: Marcus Vance. Click to sign out.">
+            <div class="dash-topbar-avatar" style="background:#2D6A4F; color:#FFF;">MV</div>
+            <span class="dash-topbar-name">Marcus V.</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Scrollable Dashboard Content Container -->
+      <main class="dash-content-container">
+
+        <!-- Admin Operations Hero Card & KPI Stat Bar -->
+        <div class="admin-hero-card">
+          <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:1rem;">
+            <div>
+              <div style="display:inline-flex; align-items:center; gap:0.5rem; font-size:0.8rem; color:#A9D49B; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:0.35rem;">
+                <span style="width:8px; height:8px; border-radius:50%; background:#4A6B3D; display:inline-block; box-shadow:0 0 8px #A9D49B;"></span>
+                Live Garage Telemetry
+              </div>
+              <h1 style="font-size:clamp(1.75rem, 3.5vw, 2.5rem); font-weight:800; color:#FFFFFF; margin:0; line-height:1.2;">
+                Workshop Operations Dispatch
+              </h1>
+            </div>
+            <div style="display:flex; gap:0.75rem; align-items:center;">
+              <button class="btn btn-sm btn-outline-white" onclick="refreshAdminData()">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:14px;height:14px;"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+                Sync Live Bays
+              </button>
+              <button class="btn btn-sm btn-secondary" onclick="exportDailyAuditReport()">
+                Export Day Sheet (PDF)
+              </button>
+            </div>
+          </div>
+
+          <!-- KPI Statistics Grid -->
+          <div class="admin-stat-grid">
+            <div class="admin-stat-card">
+              <div class="admin-stat-header">
+                <div class="admin-stat-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                </div>
+                <span style="font-size:0.75rem; color:#A9D49B; font-weight:700;">+4 vs Yesterday</span>
+              </div>
+              <div class="admin-stat-val" id="statTodayAppts">18</div>
+              <div class="admin-stat-label">Appointments Booked Today</div>
+            </div>
+
+            <div class="admin-stat-card">
+              <div class="admin-stat-header">
+                <div class="admin-stat-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+                </div>
+                <span style="font-size:0.75rem; color:#A9D49B; font-weight:700;">87.5% Capacity</span>
+              </div>
+              <div class="admin-stat-val" id="statBaysInUse">7 / 8</div>
+              <div class="admin-stat-label">Hydraulic Lifts Occupied</div>
+            </div>
+
+            <div class="admin-stat-card">
+              <div class="admin-stat-header">
+                <div class="admin-stat-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                </div>
+                <span style="font-size:0.75rem; color:#A9D49B; font-weight:700;">100% Target Met</span>
+              </div>
+              <div class="admin-stat-val">$4,890</div>
+              <div class="admin-stat-label">Today's Invoiced Revenue</div>
+            </div>
+
+            <div class="admin-stat-card">
+              <div class="admin-stat-header">
+                <div class="admin-stat-icon warning">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                </div>
+                <span style="font-size:0.75rem; color:#E2B158; font-weight:700;">Restock Soon</span>
+              </div>
+              <div class="admin-stat-val">3 Items</div>
+              <div class="admin-stat-label">Critical Parts Low Stock</div>
+            </div>
+          </div>
+        </div>
+
+      <!-- Navigation Tabs -->
+      <div class="admin-tab-nav" role="tablist">
+        <button class="admin-nav-item active" onclick="switchAdminTab('bays', this)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:16px;height:16px;"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
+          Live Bay Allocations
+        </button>
+        <button class="admin-nav-item" onclick="switchAdminTab('appointments', this)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:16px;height:16px;"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          Appointment Dispatch
+        </button>
+        <button class="admin-nav-item" onclick="switchAdminTab('customers', this)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:16px;height:16px;"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          Customer &amp; Vehicle Records
+        </button>
+        <button class="admin-nav-item" onclick="switchAdminTab('technicians', this)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:16px;height:16px;"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          Technicians Roster
+        </button>
+        <button class="admin-nav-item" onclick="switchAdminTab('inventory', this)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:16px;height:16px;"><polyline points="21 8 21 21 3 21 3 8"/><rect x="1" y="3" width="22" height="5"/><line x1="10" y1="12" x2="14" y2="12"/></svg>
+          Parts Inventory
+        </button>
+      </div>
+
+      <!-- TAB 1: LIVE BAY ALLOCATIONS -->
+      <div class="admin-section-view active" id="tab-bays">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem; flex-wrap:wrap; gap:1rem;">
+          <div>
+            <h2 style="font-size:1.4rem; font-weight:800; color:var(--text-primary); margin:0;">Real-Time Hydraulic Lift &amp; Bay Telemetry</h2>
+            <p style="font-size:0.875rem; color:var(--text-secondary); margin:0;">8 Heavy-Duty In-Ground Lifts &amp; Alignment Racks.</p>
+          </div>
+          <button class="btn btn-sm btn-primary" onclick="showToast('⚡ All bay telemetry monitors synchronized.')">Refresh Sensor Data</button>
+        </div>
+
+        <div class="admin-bay-grid">
+          <!-- Bay 1 -->
+          <div class="bay-card occupied">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.75rem;">
+              <span style="font-family:'Outfit',sans-serif; font-weight:800; font-size:1.1rem; color:var(--text-primary);">BAY 01 &bull; Lift A</span>
+              <span class="bay-badge active">In Progress</span>
+            </div>
+            <div style="font-weight:700; color:var(--text-primary); margin-bottom:0.25rem;">2022 BMW 330i M-Sport</div>
+            <div style="font-size:0.8rem; color:var(--text-secondary); margin-bottom:0.75rem;">Client: <strong>David Miller</strong> &bull; Plate: <strong>APX-330</strong></div>
+            <div style="font-size:0.8rem; color:var(--primary-olive); font-weight:700; margin-bottom:0.5rem;">Service: Full Synthetic Liqui-Moly + OBD Audit</div>
+            <div style="font-size:0.75rem; color:var(--text-muted); display:flex; justify-content:space-between; margin-bottom:0.35rem;">
+              <span>Lead Tech: Marcus Vance</span>
+              <span>75% Complete</span>
+            </div>
+            <div style="height:6px; background:var(--bg-light-alt); border-radius:var(--radius-full); overflow:hidden;">
+              <div style="width:75%; height:100%; background:var(--primary-olive);"></div>
+            </div>
+          </div>
+
+          <!-- Bay 2 -->
+          <div class="bay-card occupied">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.75rem;">
+              <span style="font-family:'Outfit',sans-serif; font-weight:800; font-size:1.1rem; color:var(--text-primary);">BAY 02 &bull; Lift B</span>
+              <span class="bay-badge active">Braking Overhaul</span>
+            </div>
+            <div style="font-weight:700; color:var(--text-primary); margin-bottom:0.25rem;">2021 Porsche Macan GTS</div>
+            <div style="font-size:0.8rem; color:var(--text-secondary); margin-bottom:0.75rem;">Client: <strong>Sarah Jenkins</strong> &bull; Plate: <strong>PC-991</strong></div>
+            <div style="font-size:0.8rem; color:var(--primary-olive); font-weight:700; margin-bottom:0.5rem;">Service: Brembo 6-Piston Caliper Bleed</div>
+            <div style="font-size:0.75rem; color:var(--text-muted); display:flex; justify-content:space-between; margin-bottom:0.35rem;">
+              <span>Lead Tech: Elena Rostova</span>
+              <span>90% Complete</span>
+            </div>
+            <div style="height:6px; background:var(--bg-light-alt); border-radius:var(--radius-full); overflow:hidden;">
+              <div style="width:90%; height:100%; background:var(--primary-olive);"></div>
+            </div>
+          </div>
+
+          <!-- Bay 3 -->
+          <div class="bay-card occupied">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.75rem;">
+              <span style="font-family:'Outfit',sans-serif; font-weight:800; font-size:1.1rem; color:var(--text-primary);">BAY 03 &bull; Alignment</span>
+              <span class="bay-badge active">3D Laser Alignment</span>
+            </div>
+            <div style="font-weight:700; color:var(--text-primary); margin-bottom:0.25rem;">2023 Audi RS6 Avant</div>
+            <div style="font-size:0.8rem; color:var(--text-secondary); margin-bottom:0.75rem;">Client: <strong>Robert Vance</strong> &bull; Plate: <strong>RS-600</strong></div>
+            <div style="font-size:0.8rem; color:var(--primary-olive); font-weight:700; margin-bottom:0.5rem;">Service: Hunter Hawkeye Elite 4-Wheel Align</div>
+            <div style="font-size:0.75rem; color:var(--text-muted); display:flex; justify-content:space-between; margin-bottom:0.35rem;">
+              <span>Lead Tech: Tariq Al-Mansoor</span>
+              <span>45% Complete</span>
+            </div>
+            <div style="height:6px; background:var(--bg-light-alt); border-radius:var(--radius-full); overflow:hidden;">
+              <div style="width:45%; height:100%; background:var(--primary-olive);"></div>
+            </div>
+          </div>
+
+          <!-- Bay 4 -->
+          <div class="bay-card standby">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.75rem;">
+              <span style="font-family:'Outfit',sans-serif; font-weight:800; font-size:1.1rem; color:var(--text-primary);">BAY 04 &bull; Lift D</span>
+              <span class="bay-badge idle">Ready for Drop-off</span>
+            </div>
+            <div style="font-weight:700; color:var(--text-primary); margin-bottom:0.25rem;">Standby Bay (Next: 02:00 PM)</div>
+            <div style="font-size:0.8rem; color:var(--text-secondary); margin-bottom:0.75rem;">Scheduled: <strong>2020 Mercedes E450 (Oil &amp; AC)</strong></div>
+            <div style="font-size:0.8rem; color:var(--text-muted); margin-bottom:0.5rem;">Assigned Tech: Carlos Mendez</div>
+            <button class="btn btn-sm btn-outline btn-block" onclick="showToast('🚗 Bay 04 prepped for incoming vehicle.')">Mark Bay Sanitized</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: APPOINTMENT DISPATCH -->
+      <div class="admin-section-view" id="tab-appointments">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem; flex-wrap:wrap; gap:1rem;">
+          <div>
+            <h2 style="font-size:1.4rem; font-weight:800; color:var(--text-primary); margin:0;">Daily Service Schedule &amp; Work Orders</h2>
+            <p style="font-size:0.875rem; color:var(--text-secondary); margin:0;">Real-time queue of client reservations and repair tickets.</p>
+          </div>
+          <div style="display:flex; gap:0.5rem;">
+            <input type="text" class="form-control" style="width:220px; font-size:0.85rem;" placeholder="Search by customer or car..." oninput="filterAdminAppointments(this.value)">
+            <button class="btn btn-sm btn-primary" onclick="openNewBookingModal()">+ Add Booking</button>
+          </div>
+        </div>
+
+        <div class="admin-table-wrap">
+          <table class="admin-table" id="adminApptTable">
+            <thead>
+              <tr>
+                <th>Booking ID</th>
+                <th>Client Name</th>
+                <th>Vehicle &amp; Reg</th>
+                <th>Service Scope</th>
+                <th>Time Slot</th>
+                <th>Assigned Bay</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>#APX-9821</strong></td>
+                <td>David Miller</td>
+                <td>2022 BMW 330i (APX-330)</td>
+                <td>Full Synthetic Oil + Multi-Point Audit</td>
+                <td>08:30 AM</td>
+                <td><span style="font-weight:700; color:var(--primary-olive);">Bay 01</span></td>
+                <td><span class="table-pill included">In Bay</span></td>
+                <td><button class="btn btn-sm btn-outline" onclick="showToast('Invoice generated for #APX-9821')">Invoice</button></td>
+              </tr>
+              <tr>
+                <td><strong>#APX-9822</strong></td>
+                <td>Sarah Jenkins</td>
+                <td>2021 Porsche Macan GTS</td>
+                <td>Brembo Brake Overhaul + Sensor Coding</td>
+                <td>10:00 AM</td>
+                <td><span style="font-weight:700; color:var(--primary-olive);">Bay 02</span></td>
+                <td><span class="table-pill included">In Bay</span></td>
+                <td><button class="btn btn-sm btn-outline" onclick="showToast('Work order updated')">Inspect</button></td>
+              </tr>
+              <tr>
+                <td><strong>#APX-9823</strong></td>
+                <td>Robert Vance</td>
+                <td>2023 Audi RS6 Avant</td>
+                <td>3D Laser Wheel Alignment</td>
+                <td>11:30 AM</td>
+                <td><span style="font-weight:700; color:var(--primary-olive);">Bay 03</span></td>
+                <td><span class="table-pill included">In Bay</span></td>
+                <td><button class="btn btn-sm btn-outline" onclick="showToast('Diagnostic log attached')">Details</button></td>
+              </tr>
+              <tr>
+                <td><strong>#APX-9824</strong></td>
+                <td>Claire Dupont</td>
+                <td>2020 Mercedes-Benz C300</td>
+                <td>Climate Control R134a Recharge</td>
+                <td>02:00 PM</td>
+                <td><span style="font-weight:700; color:var(--status-pending);">Bay 04</span></td>
+                <td><span class="table-pill highlight">Confirmed</span></td>
+                <td><button class="btn btn-sm btn-primary" onclick="showToast('Vehicle checked in to Bay 04!')">Check-In</button></td>
+              </tr>
+              <tr>
+                <td><strong>#APX-9825</strong></td>
+                <td>Michael Chang</td>
+                <td>2024 Lexus RX 500h F-Sport</td>
+                <td>Hybrid Inverter Coolant &amp; High-Voltage Check</td>
+                <td>03:30 PM</td>
+                <td><span style="font-weight:700; color:var(--status-pending);">Bay 06</span></td>
+                <td><span class="table-pill highlight">Scheduled</span></td>
+                <td><button class="btn btn-sm btn-outline" onclick="showToast('SMS reminder sent to Michael')">Remind</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TAB 3: CUSTOMER FLEET RECORDS -->
+      <div class="admin-section-view" id="tab-customers">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem; flex-wrap:wrap; gap:1rem;">
+          <div>
+            <h2 style="font-size:1.4rem; font-weight:800; color:var(--text-primary); margin:0;">Client Vehicle Profiles &amp; Lifetime History</h2>
+            <p style="font-size:0.875rem; color:var(--text-secondary); margin:0;">Complete digital records of all registered client vehicles.</p>
+          </div>
+        </div>
+
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Customer Name</th>
+                <th>Contact</th>
+                <th>Primary Vehicle</th>
+                <th>VIN Code</th>
+                <th>Total Services</th>
+                <th>Lifetime Spend</th>
+                <th>Next Service Due</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>David Miller</strong></td>
+                <td>(555) 234-5678 &bull; david.miller@apexclient.com</td>
+                <td>2022 BMW 330i M-Sport</td>
+                <td><code>WBA33AY87NF01928</code></td>
+                <td>6 visits</td>
+                <td>$2,450.00</td>
+                <td><span style="color:var(--status-pending); font-weight:700;">Nov 15, 2026</span></td>
+              </tr>
+              <tr>
+                <td><strong>Sarah Jenkins</strong></td>
+                <td>(555) 876-1234 &bull; s.jenkins@apexclient.com</td>
+                <td>2021 Porsche Macan GTS</td>
+                <td><code>WP1AA2AY5MLA8912</code></td>
+                <td>4 visits</td>
+                <td>$3,890.00</td>
+                <td><span style="color:var(--primary-olive); font-weight:700;">Feb 20, 2027</span></td>
+              </tr>
+              <tr>
+                <td><strong>Robert Vance</strong></td>
+                <td>(555) 432-8899 &bull; rvance@apexclient.com</td>
+                <td>2023 Audi RS6 Avant</td>
+                <td><code>WAUZZZF28PN01823</code></td>
+                <td>3 visits</td>
+                <td>$4,120.00</td>
+                <td><span style="color:var(--primary-olive); font-weight:700;">Apr 10, 2027</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TAB 4: TECHNICIANS ROSTER -->
+      <div class="admin-section-view" id="tab-technicians">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem; flex-wrap:wrap; gap:1rem;">
+          <div>
+            <h2 style="font-size:1.4rem; font-weight:800; color:var(--text-primary); margin:0;">ASE Certified Master Technicians Roster</h2>
+            <p style="font-size:0.875rem; color:var(--text-secondary); margin:0;">Active workshop mechanics on duty today.</p>
+          </div>
+        </div>
+
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:1.5rem;">
+          <div class="card" style="padding:1.5rem; text-align:center;">
+            <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=400&q=80" alt="Marcus Vance" style="width:80px; height:80px; border-radius:50%; object-fit:cover; margin:0 auto 1rem; border:3px solid var(--primary-olive);">
+            <h3 style="font-size:1.15rem; font-weight:800; margin-bottom:0.25rem;">Marcus Vance</h3>
+            <div style="font-size:0.8rem; color:var(--primary-olive); font-weight:700; margin-bottom:0.75rem;">Lead Master Tech (ASE-L1)</div>
+            <div style="font-size:0.825rem; color:var(--text-secondary); margin-bottom:1rem;">Assigned: <strong>Bay 01</strong> &bull; Completed Today: <strong>4 Jobs</strong></div>
+            <button class="btn btn-sm btn-outline btn-block" onclick="showToast('Reassigned technician queue')">Assign Ticket</button>
+          </div>
+
+          <div class="card" style="padding:1.5rem; text-align:center;">
+            <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=400&q=80" alt="Elena Rostova" style="width:80px; height:80px; border-radius:50%; object-fit:cover; margin:0 auto 1rem; border:3px solid var(--primary-olive);">
+            <h3 style="font-size:1.15rem; font-weight:800; margin-bottom:0.25rem;">Elena Rostova</h3>
+            <div style="font-size:0.8rem; color:var(--primary-olive); font-weight:700; margin-bottom:0.75rem;">German &amp; High-Voltage Specialist</div>
+            <div style="font-size:0.825rem; color:var(--text-secondary); margin-bottom:1rem;">Assigned: <strong>Bay 02</strong> &bull; Completed Today: <strong>3 Jobs</strong></div>
+            <button class="btn btn-sm btn-outline btn-block" onclick="showToast('Reassigned technician queue')">Assign Ticket</button>
+          </div>
+
+          <div class="card" style="padding:1.5rem; text-align:center;">
+            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80" alt="Tariq Al-Mansoor" style="width:80px; height:80px; border-radius:50%; object-fit:cover; margin:0 auto 1rem; border:3px solid var(--primary-olive);">
+            <h3 style="font-size:1.15rem; font-weight:800; margin-bottom:0.25rem;">Tariq Al-Mansoor</h3>
+            <div style="font-size:0.8rem; color:var(--primary-olive); font-weight:700; margin-bottom:0.75rem;">Chassis, Steering &amp; Alignments</div>
+            <div style="font-size:0.825rem; color:var(--text-secondary); margin-bottom:1rem;">Assigned: <strong>Bay 03</strong> &bull; Completed Today: <strong>5 Jobs</strong></div>
+            <button class="btn btn-sm btn-outline btn-block" onclick="showToast('Reassigned technician queue')">Assign Ticket</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 5: PARTS INVENTORY -->
+      <div class="admin-section-view" id="tab-inventory">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem; flex-wrap:wrap; gap:1rem;">
+          <div>
+            <h2 style="font-size:1.4rem; font-weight:800; color:var(--text-primary); margin:0;">Parts &amp; OEM Consumables Inventory</h2>
+            <p style="font-size:0.875rem; color:var(--text-secondary); margin:0;">Live inventory levels from APEX central parts depot.</p>
+          </div>
+          <button class="btn btn-sm btn-primary" onclick="showToast('📦 Purchase order sent to European Parts Supply!')">+ Restock Order</button>
+        </div>
+
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Part Description</th>
+                <th>Part Number</th>
+                <th>Manufacturer</th>
+                <th>Current In-Stock</th>
+                <th>Reorder Threshold</th>
+                <th>Unit Price</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Motul 8100 X-Clean Gen2 5W-40 (5L)</strong></td>
+                <td><code>MOT-8100-5L</code></td>
+                <td>Motul Synthetic</td>
+                <td>42 Jugs</td>
+                <td>15 Jugs</td>
+                <td>$48.50</td>
+                <td><span class="table-pill included">Optimal</span></td>
+              </tr>
+              <tr>
+                <td><strong>Brembo Ceramic Front Brake Pads (BMW G20)</strong></td>
+                <td><code>BRM-P06101N</code></td>
+                <td>Brembo OEM</td>
+                <td><strong>2 Sets</strong></td>
+                <td>6 Sets</td>
+                <td>$119.00</td>
+                <td><span class="table-pill excluded" style="color:var(--status-alert); background:rgba(201, 59, 59, 0.15); border-color:rgba(201, 59, 59, 0.3);">Low Stock</span></td>
+              </tr>
+              <tr>
+                <td><strong>R1234yf Eco Refrigerant Cylinder (10kg)</strong></td>
+                <td><code>REF-1234YF-10</code></td>
+                <td>Honeywell</td>
+                <td><strong>1 Tank</strong></td>
+                <td>3 Tanks</td>
+                <td>$390.00</td>
+                <td><span class="table-pill excluded" style="color:var(--status-alert); background:rgba(201, 59, 59, 0.15); border-color:rgba(201, 59, 59, 0.3);">Low Stock</span></td>
+              </tr>
+              <tr>
+                <td><strong>VARTA Silver Dynamic AGM Battery (80Ah)</strong></td>
+                <td><code>VAR-AGM-F21</code></td>
+                <td>Varta Germany</td>
+                <td>14 Units</td>
+                <td>5 Units</td>
+                <td>$195.00</td>
+                <td><span class="table-pill included">Optimal</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      </main> <!-- /.dash-content-container -->
+    </div> <!-- /.dash-app-main -->
+  </div> <!-- /.dash-app-layout -->
+
+  <script src="js/main.js"></script>
+  <script>
+    function switchAdminTab(tabId, btn) {
+      document.querySelectorAll('.admin-nav-item').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.dash-nav-item[data-tab]').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.admin-section-view').forEach(v => v.classList.remove('active'));
+      
+      if (btn) btn.classList.add('active');
+      const target = document.getElementById('tab-' + tabId);
+      if (target) target.classList.add('active');
+
+      // Sync active state in sidebar nav items
+      document.querySelectorAll(`.dash-nav-item[data-tab="${tabId}"]`).forEach(el => el.classList.add('active'));
+      // Sync active state in top horizontal tab nav items
+      document.querySelectorAll(`.admin-nav-item[onclick*="'${tabId}'"]`).forEach(el => el.classList.add('active'));
+
+      const titles = {
+        bays: 'Live Bay Allocations',
+        appointments: 'Appointment Dispatch',
+        customers: 'Customer & Vehicle Records',
+        technicians: 'Technicians Roster',
+        inventory: 'Parts & OEM Stock'
+      };
+      const breadcrumbEl = document.getElementById('adminBreadcrumbTab');
+      if (breadcrumbEl && titles[tabId]) {
+        breadcrumbEl.textContent = titles[tabId];
+      }
+
+      closeAdminSidebar();
+    }
+
+    function openAdminSidebar() {
+      const sidebar = document.getElementById('adminSidebar');
+      const overlay = document.getElementById('adminSidebarOverlay');
+      if (sidebar) sidebar.classList.add('open');
+      if (overlay) overlay.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeAdminSidebar() {
+      const sidebar = document.getElementById('adminSidebar');
+      const overlay = document.getElementById('adminSidebarOverlay');
+      if (sidebar) sidebar.classList.remove('open');
+      if (overlay) overlay.classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+    // Backwards compatibility aliases
+    function openAdminDrawer() { openAdminSidebar(); }
+    function closeAdminDrawer() { closeAdminSidebar(); }
+    function navAdminModule(tabId, btn) { switchAdminTab(tabId, btn); }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      // Close sidebar on escape key
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeAdminSidebar();
+      });
+    });
+
+    function handleLogout(e) {
+      if (e) e.preventDefault();
+      localStorage.removeItem('apex_user');
+      showToast('🔒 Signed out of Admin Terminal. Returning to login...');
+      setTimeout(() => window.location.href = 'login.html', 800);
+    }
+
+    function refreshAdminData() {
+      showToast('🔄 Synchronizing live diagnostic telemetry across 8 bays...');
+    }
+
+    function exportDailyAuditReport() {
+      showToast('📄 Daily Workshop Operations PDF generated successfully!');
+    }
+
+    function openNewBookingModal() {
+      showToast('📝 Opening New Work Order Dispatcher...');
+    }
+
+    function filterAdminAppointments(query) {
+      const q = query.toLowerCase();
+      const rows = document.querySelectorAll('#adminApptTable tbody tr');
+      rows.forEach(r => {
+        const text = r.innerText.toLowerCase();
+        r.style.display = text.includes(q) ? '' : 'none';
+      });
+    }
+  </script>
+</body>
+</html>
